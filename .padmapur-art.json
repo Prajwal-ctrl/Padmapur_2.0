@@ -1,0 +1,157 @@
+{
+  "version": "aa713bb97e30918f81e5d7c049c0bd75a0d8ba839b41131f8c5a5fae9c2ef7c8",
+  "folder": ".padmapur-art-96sQQn",
+  "base": "Sprint 02",
+  "files": [
+    {
+      "name": "public/atelier/bodoni-moda-OFL.txt",
+      "before": null,
+      "after": "931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046"
+    },
+    {
+      "name": "public/atelier/bodoni-moda.woff2",
+      "before": null,
+      "after": "20f9982af1605a34755280bb537c3bb6ff12e3c7fc195440dd1d11719d70b6b5"
+    },
+    {
+      "name": "public/atelier/crystal.webp",
+      "before": null,
+      "after": "ffc5690c59143f6bf8599e3be70808377922478d0654c34d04ed571f7da0e810"
+    },
+    {
+      "name": "public/atelier/eczar-OFL.txt",
+      "before": null,
+      "after": "003e3a0675b0b5d38cb6a188039d33a8d747a84effec32e7f8aa6e25cf6d3e2d"
+    },
+    {
+      "name": "public/atelier/eczar.woff2",
+      "before": null,
+      "after": "af1d1874e73b4439420f6732f4943a7ee372c52e1e62faf8e3bdb25313c83499"
+    },
+    {
+      "name": "public/atelier/foil.webp",
+      "before": null,
+      "after": "899e04ab7fe1c7d035dddab31bce0d603eec08446175843aac571fe1aa005f9f"
+    },
+    {
+      "name": "public/atelier/fold-blank.webp",
+      "before": null,
+      "after": "3e4401be8f50a0cd92a4a2d1d7a6642dec988e065942fbf736ec6c2079b04a31"
+    },
+    {
+      "name": "public/atelier/fold.webp",
+      "before": null,
+      "after": "b7730a81c1b96802f847daa373d63a68c1f76460d08530df97296395772b7e71"
+    },
+    {
+      "name": "public/atelier/ghats.webp",
+      "before": null,
+      "after": "1015e8480ef013ce37c03e78ec1992419525de4ba5739072dfca2848f139b252"
+    },
+    {
+      "name": "public/atelier/home.webp",
+      "before": null,
+      "after": "3d055b4a14d9fbc5dc6842ef315623cd7d96d38c7be4c891cbc691ea3860bde2"
+    },
+    {
+      "name": "public/atelier/lora-OFL.txt",
+      "before": null,
+      "after": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716"
+    },
+    {
+      "name": "public/atelier/lora.woff2",
+      "before": null,
+      "after": "5dcb0a92686dd6a8a34fbce7e3d5e9eb8bf1a3bc52d11895005ff6d25b32d99f"
+    },
+    {
+      "name": "public/atelier/river.mp3",
+      "before": null,
+      "after": "2dea748a02dd248715e8bfbac478bcf0b1eac9eb45317e50de1ae1bf9841af75"
+    },
+    {
+      "name": "public/atelier/river.webp",
+      "before": null,
+      "after": "a57c3631371e5663ccdcc7825f81436da24d0c6980517db1079e3b231e17e571"
+    },
+    {
+      "name": "public/atelier/royal.webp",
+      "before": null,
+      "after": "20e8da10adf54a962f81afd10a6d782d4d00d74de9e271bb11c6a73759060920"
+    },
+    {
+      "name": "public/atelier/seal.webp",
+      "before": null,
+      "after": "e5a17771e9d5bfcbf3e65d7b188f4ff0272a75f9a95330d3e2457b056be8053b"
+    },
+    {
+      "name": "public/atelier/shelf-blank.webp",
+      "before": null,
+      "after": "f99e6ad0b39074c3767a76800829714acde85ffcdb6cf3a4c787b6fa61c6f0cf"
+    },
+    {
+      "name": "app/cinematic-preview/page.tsx",
+      "before": "5cf5baf07864081c6b006bd4590711a79206553562cf8c633b6f518a243e178b",
+      "after": "9b2c133aa2048165ac22ee829016616a53eb484704b5e4fc05cf8a9edae44678"
+    },
+    {
+      "name": "app/components/AtelierStudio.module.css",
+      "before": null,
+      "after": "3734e3bb8f026a152b92191470fda463e66bb25d0d7cb13f031936f0b586a4a3"
+    },
+    {
+      "name": "app/components/AtelierStudio.tsx",
+      "before": null,
+      "after": "09f9e18b840f9ad9a1d27e3b8cacc4ea3e172922a82a0544fa3c6c0482cfa844"
+    },
+    {
+      "name": "app/components/PaperRiver.tsx",
+      "before": null,
+      "after": "3f8091344872d326b6cdac98e15ad18cce00f8b5f865b18264764ea531251614"
+    },
+    {
+      "name": "app/components/cinematic/CinematicSequence.tsx",
+      "before": "3327d7c2aca5eab757ea0598c7effe1b7b398a782d0f98d4cb71edff42ff98bc",
+      "after": "313661bf2b3ed4a1ddb66cd5b1544dee98df1148f4748fe45bd601b61349997d"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.module.css",
+      "before": "10302bf6155f620ed0428eb626f3c886a9da23a69a235b0b6d4f5df2f73ac034",
+      "after": "d0f160a1b3639f6ff15372ca19bac189ea3a1a02fe83a82ffa73ae9791e2b402"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.tsx",
+      "before": "8380ea7e82346046b084a0cca54a058b088db6766292886ca4eb60fb47c0f134",
+      "after": "184ad57b0ed5b2f74b23e1573941557793d375cf32f3aed7c859f1e3f00e2d90"
+    },
+    {
+      "name": "app/globals.css",
+      "before": "769ad331a9d612bf65065d6f255c0eb8890cfbcc2e8e83c9ffabc7ee1f85547c",
+      "after": "4e8ce1f190786ee489a57eb60cd4f368c30ccac66e134e0fa643d819fb2b2875"
+    },
+    {
+      "name": "app/layout.tsx",
+      "before": "a1410363e0b83e199dc4d497a67d4429f44e0425f54f05510c92231019103cb6",
+      "after": "340169e5c31d5fe3e3cd961422810cbf15ad4bb9ab7e16ed922a0e7571db48c5"
+    },
+    {
+      "name": "app/lib/cinema.ts",
+      "before": "9e23829b0b566a5f6e3763d5b406e21584a08e883c9cd14c26bfacb2daa8a457",
+      "after": "dbd1a474c99cf4b55166cd86ecc0b4c33c1937cbdbaf46657206ee71d18a584a"
+    },
+    {
+      "name": "app/lib/cinematic/scrollController.ts",
+      "before": "cc405d6b254019e5f9f9cf07d5e181606e7f30f49cef50a837734760fde54daf",
+      "after": "0b90b61ee6d0cdb1182c586c40237db7a5ae3f6e10ed555e408e861d183fce85"
+    },
+    {
+      "name": "app/lib/cinematic/sequence.ts",
+      "before": "e4f74d25b11e55ccb5adae01f5dead5b47b4f73d5e887e812192867c9eb3f9cf",
+      "after": "90e80300f4d9a2937d3c931b02205b0615d5b65a1514a51d56965d8d52448571"
+    },
+    {
+      "name": "app/page.tsx",
+      "before": "808e399d2a4406f69a582b4586b8f92a8c3153604c7d9769400e99acfa6c5e9d",
+      "after": "6639a6e887bf0c73e147ff87786cd66b5a0295341b0cfd9e9ef0fa9b0d11800f"
+    }
+  ]
+}

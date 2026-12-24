@@ -1,0 +1,464 @@
+/* A small book between the offering and the drawing. Its headings and
+   dialogue stay in the document in the same order as the four plates. */
+header[data-scene=legend] {
+  color: #54241a;
+  --mist: 253,228,196;
+}
+#legend {
+  color: #3b2930;
+  background: #ffe0bf;
+}
+.tale, .tale article {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #ffe3c3;
+}
+.tale article {
+  min-height: max(100svh,540px);
+  display: flex;
+  align-items: center;
+  padding: var(--bar) 5.6vw 10svh;
+}
+.tale img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+  z-index: -1;
+  object-position: 62% center;
+  color: transparent;
+}
+.dialogue {
+  margin-top: -4svh;
+  max-width: 42vw;
+  font: 400 min(1.46vw,2.6svh)/1.48 Lora,Georgia,serif;
+}
+.dialogue .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  font-size: clamp(10px, .87vw, 18px);
+  letter-spacing: .22em;
+  color: #84351f;
+  margin-bottom: 3svh;
+}
+.dialogue .eyebrow::before {
+  content: "";
+  width: 3.45em;
+  height: 1px;
+  background: #a96d46;
+}
+.dialogue h2 {
+  margin-left: -.33em;
+  font: 400 2.27em/1.32 Eczar,Hindi,serif;
+  color: #772719;
+}
+.dialogue h2+p, .dialogue i+p, .dialogue p+p {
+  font: italic 400 1.5em/1.23 CG,Georgia,serif;
+  color: #532b20;
+  letter-spacing: -.01em;
+  margin-top: .3em;
+}
+.dialogue i {
+  display: block;
+  width: 2.35em;
+  height: 1px;
+  margin: min(3.25svh,1.5em) 0;
+  background: #a46641;
+}
+.dialogue i::after {
+  content: "";
+  display: block;
+  width: .29em;
+  height: .29em;
+  transform: translate(2.72em,-40%) rotate(45deg);
+  background: #903e2a;
+}
+.dialogue h3 {
+  font: 400 1.36em/1.5 Eczar,Hindi,serif;
+}
+.dialogue h3+p {
+  margin-top: .48em;
+}
+[data-plate="2"] .dialogue {
+  font-size: min(1.37vw,2.42svh);
+}
+[data-plate="2"] h2 {
+  margin: 0;
+  font-size: 3.32em;
+  line-height: 1.1;
+}
+[data-plate="2"] h2+p {
+  margin: 0;
+  font-size: 1.82em;
+}
+[data-plate="2"] p+p {
+  margin-top: .62em;
+  font-size: 1.34em;
+  color: #792417;
+}
+[data-plate="3"] h2 {
+  font-size: 1.91em;
+  line-height: 1.52;
+}
+.dialogue small {
+  display: block;
+  margin-top: 4svh;
+  font: 400 clamp(12px,1vw,19px)/1.45 DM,sans-serif;
+  color: #60402e;
+}
+.folio { display: none; }
+:where(#film,#craft,#story)>.reel { height: 100%; }
+@media(max-aspect-ratio: 3/2) and (min-aspect-ratio: 6/5) {
+  .tale img { object-position: 58% center; }
+
+  .dialogue { font-size: 1.6vw; }
+  .dialogue small { max-width: 25vw; }
+}
+@media(max-aspect-ratio: 6/5) {
+  .tale article {
+    flex-direction: column;
+    align-items: stretch;
+    padding: calc(var(--bar) + 2svh) var(--edge) max(43svh,300px);
+    background: radial-gradient(ellipse at 18% 10%, #fff0db, #ffdfbd 78%);
+  }
+  .dialogue, [data-plate="2"] .dialogue {
+    margin: 0;
+    max-width: none;
+    font-size: clamp(13px,min(3.68vw,1.88svh),21px);
+  }
+  .dialogue .eyebrow { font-size: max(10px,.73em); margin-bottom: 1.8svh; }
+  .dialogue h2 { font-size: 2.08em; }
+  .dialogue h2+p, .dialogue i+p { font-size: 1.37em; }
+  .dialogue i { margin: 1.65svh 0; }
+  .dialogue h3 { font-size: 1.32em; line-height: 1.35; }
+  .dialogue h3+p { margin-top: .32em; }
+  .dialogue small { margin-top: 2svh; }
+  [data-plate="2"] h2 { font-size: 2.65em; }
+  [data-plate="2"] h2+p { font-size: 1.46em; }
+  [data-plate="2"] h3 br:nth-child(3), [data-plate="2"] p+p br { display: none; }
+  [data-plate="2"] h3, [data-plate="2"] p+p { word-spacing: .025em; }
+  [data-plate="2"] p+p { margin-top: .4em; font-size: 1.31em; }
+  [data-plate="3"] h2 { font-size: 1.96em; }
+  .tale img {
+    top: auto;
+    height: 47%;
+    object-position: 84% center;
+    mask-image: linear-gradient(transparent,#000 9%);
+  }
+  .tale [data-plate="1"] img { height: 54%; object-position: 81% center; }
+  .tale [data-plate="2"] img { height: 46%; object-position: 79% center; }
+  .tale [data-plate="3"] img { height: 57%; object-position: 89% center; }
+}
+@media(max-height: 700px) and (max-aspect-ratio: 6/5) {
+  .dialogue, [data-plate="2"] .dialogue { font-size: min(3.4vw,2svh); }
+  .tale article { padding-top: calc(var(--bar) + 4px); padding-bottom: 39svh; }
+  .dialogue i { margin: 1svh 0; }
+  .dialogue .eyebrow { margin-bottom: 1svh; }
+  .tale img { height: 42%; }
+  .tale [data-plate="1"] img { height: 47%; }
+  .tale [data-plate="2"] img { height: 40%; }
+  .tale [data-plate="3"] img { height: 49%; }
+}
+@media(min-aspect-ratio: 19/10) {
+  .tale img { object-fit: contain; object-position: 85% center; mask-image: linear-gradient(90deg,transparent,#000 19% 90%,transparent); }
+}
+
+/* Reserve the enhanced book's exact space while the browser is
+   resolving a deep link. With scripting off, all four pages stay in flow. */
+@media (scripting: enabled) and (prefers-reduced-motion:no-preference) and (min-height:540px) {
+  .journey:not([data-motion]) #legend { height: 370svh; position: relative; isolation: isolate; }
+  .journey:not([data-motion]) #legend .reel { position: absolute; inset: -100svh 0 -100lvh; }
+  .journey:not([data-motion]) .tale { height: 100dvh; position: sticky; top: 0; }
+  .journey:not([data-motion]) .tale article { position: absolute; inset: 0; min-height: 0; }
+  .journey:not([data-motion]) .tale article:not(:first-child) { opacity: 0; }
+  :root:has(.journey:not([data-motion])) { scroll-behavior: auto; }
+}
+@media (min-aspect-ratio: 6/5) {
+  .tale [data-plate="2"] img { object-position: 0 center; }
+  .tale [data-plate="3"] img {
+    object-position: 90% center;
+    mask-image: linear-gradient(90deg,transparent,#0002 22%,#000 49%);
+  }
+  .tale [data-plate="2"] .dialogue { margin-top: -8svh; }
+  .tale [data-plate="2"] img { mask-image: linear-gradient(to right, transparent 5%, #0005 23%, #000 34%); }
+  .tale [data-plate="3"] .dialogue { margin-top: -8svh; }
+  .folio::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    inset: -4.7em -4.8em -4.7em -20vw;
+    background: radial-gradient(ellipse at 48% 56%,#ffe2c2 24%,#ffe3c3e0 48%,transparent 72%);
+    z-index:-1;
+  }
+  [data-motion] .folio { isolation: isolate; }
+}
+
+@media (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2) {
+  .tale [data-plate="2"] img { object-position: 31% center; }
+}
+
+/* The extra space lives inside each sticky track. Only the time spent
+   reading the legend adds scroll length. Without script there is no pin. */
+.journey[data-motion] > :is(section,#film) {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  pointer-events: none;
+}
+.journey[data-motion] :is(#top,#editions,#home) {
+  height: 100svh;
+}
+.journey[data-motion] #legend {
+  height: 370svh;
+}
+.journey[data-motion] .reel {
+  position: absolute;
+  inset: -100svh 0 -100lvh;
+  height: auto;
+  --copy-in: clamp(0,(var(--in) - .53) * 2.5,1);
+  --copy-out: clamp(0,1 - var(--out) * 2.7,1);
+  --copy: min(var(--copy-in),var(--copy-out));
+  --last-light: calc(4 * var(--out) * (1 - var(--out)));
+}
+.journey[data-motion] #top .reel { top: 0; }
+.journey[data-motion] .reel > div {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.journey[data-motion] #hospitality {
+  display: flow-root;
+}
+.journey[data-motion] #hospitality .reel {
+  position: static;
+  margin-top: -100svh;
+  padding-bottom: 0;
+}
+.journey[data-motion] #hospitality .reel::after {
+  content: "";
+  display: block;
+  height: 100svh;
+}
+.journey[data-motion] .reel > .gifts {
+  height: auto;
+  min-height: 100svh;
+  overflow: clip;
+}
+.journey[data-motion] .reel[data-away] { opacity: 0; }
+.journey[data-motion] .reel[data-live] > div { pointer-events: auto; }
+.journey[data-motion] .reel:not([data-live]) * { pointer-events: none; }
+
+[data-motion] .tale article {
+  min-height: 0;
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+[data-motion] .tale img {
+  opacity: var(--ink,0);
+  transform: scale(calc(1.009 + .009 * var(--travel,0)));
+  transform-origin: 72% 44%;
+  transition: none;
+}
+[data-motion] .tale .dialogue {
+  opacity: min(var(--words,0),var(--copy));
+  translate: 0 calc(var(--travel) * -13px);
+}
+[data-motion] .folio {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: 5.6vw;
+  bottom: 4svh;
+  color: #4a2117;
+  font: 500 clamp(14px,1vw,19px)/1 DM,sans-serif;
+  letter-spacing: .1em;
+  opacity: var(--copy);
+}
+.folio button, .folio a {
+  width: max(44px,3.5vw);
+  justify-content: center;
+  position: relative;
+}
+.folio button[aria-current] { color: #852110; font-weight: 700; }
+.folio button[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 25% 12%;
+  height: 2px;
+  background: currentColor;
+}
+.folio a {
+  border-left: 1px solid #93381e59;
+  margin-left: 1em;
+  width: 4em;
+}
+@media(max-aspect-ratio:6/5) {
+  [data-motion] .tale {
+    background: radial-gradient(ellipse at 18% 10%,#fff0db,#ffdfbd 78%);
+  }
+  [data-motion] .tale img { transform: scale(calc(1.01 + .01 * var(--travel))); }
+  [data-motion] .folio {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    justify-content: center;
+    padding: 22px 0 max(4px,env(safe-area-inset-bottom));
+    background: linear-gradient(transparent,#ffe2c2ed 52%,#ffe5cb);
+  }
+}
+
+/* Dawn. Lift the mist from the riverbank while the mountain resolves. */
+[data-motion] .river-photo {
+  transform: scale(calc(1 + .033 * var(--out))) translateY(calc(.9% * var(--out)));
+}
+[data-motion] .lead, [data-motion] .start {
+  opacity: var(--copy-out);
+  translate: 0 calc(-16px * var(--out));
+}
+[data-leaving] .opening::before {
+  content: "";
+  position: absolute;
+  inset: -11% 0;
+  background: radial-gradient(ellipse 100% 48% at 64% 52%,#ffecda,#e2d6ce99 54%,transparent),
+    linear-gradient(7deg,#b7a8a275,transparent 85%);
+  opacity: calc(var(--last-light) * .92);
+  translate: 0 calc(-9% * var(--out));
+}
+#film [data-arriving] > div { opacity: var(--in); }
+[data-motion] #film [data-playhead] { opacity: var(--copy); }
+
+/* The drop at (788,528) in the 1600 × 900 frame wets the paper. The
+   second wash starts at the little lotus beside the pot on the steps. */
+#legend [data-arriving] > div, #story [data-arriving] > div { opacity: var(--in); }
+@supports (mask-image: url(/lotus/wash.webp)) {
+  [data-wash] #legend [data-arriving] > div, [data-wash] #story [data-arriving] > div {
+    --wash-x: -.75vw;
+    --wash-y: max(8.67svh,4.88vw);
+    --span: calc(346% * var(--in));
+    opacity: clamp(0,var(--in) * 4,1);
+    mask-image: url(/lotus/wash.webp);
+    mask-repeat: no-repeat;
+    mask-size: max(2%,var(--span)) max(2%,var(--span));
+    mask-position: calc(50% + var(--wash-x)) calc(50% + var(--wash-y));
+  }
+  [data-wash] #story [data-arriving] > div {
+    --wash-x: -9vw;
+    --wash-y: 35svh;
+    --span: calc(490% * var(--in));
+  }
+  @media (max-aspect-ratio:6/5) {
+    [data-wash] #legend [data-arriving] > div { --wash-x: -1.33svh; }
+    [data-wash] #story [data-arriving] > div { --wash-x: -19vw; --wash-y: 26svh; }
+  }
+}
+
+/* A glint travels from the gilded seam to the folded city. */
+[data-motion] :is(.paper-copy,.compare,.seam,.edition-title,.selection,.collection-actions,.closing) {
+  opacity: var(--copy);
+}
+[data-motion] .edition-title { translate: calc(-16px * (1 - var(--in))) 0; }
+[data-motion] .selection, [data-motion] .collection-actions {
+  opacity: min(var(--copy-out),clamp(0,(var(--in) - .65) * 3.2,1));
+}
+[data-leaving] .paper-stage::after,
+[data-leaving] .collection::after, [data-leaving] .memory::after,
+#craft [data-leaving] > div::after, [data-arriving] .gifts::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: var(--last-light);
+}
+[data-leaving] .paper-stage::after {
+  background: linear-gradient(100deg,transparent 20%,#ffdd9a66 39%,#fff6d3db 50%,#ffc26a55 62%,transparent 80%);
+  translate: calc((var(--out) - .5) * 125%) 0;
+}
+[data-arriving] .collection {
+  opacity: var(--in);
+}
+[data-motion] .collection .set {
+  scale: calc(1.034 - .034 * var(--in) + var(--magnify,.04) * var(--out));
+  transform-origin: 50% var(--focus,75%);
+}
+
+/* The incoming studio first covers the whole plate with its background,
+   then exposes the detail. The camera never displays two bottles. */
+[data-leaving] .collection::after {
+  background: radial-gradient(ellipse 32% 28% at 50% 77%,#fff3cdab,#fbae4877 48%,#41152366),
+    linear-gradient(112deg,transparent 40%,#ffe9b399 53%,transparent 60%);
+}
+#editions[data-edition="0"] .collection {
+  --magnify: .032;
+  --focus: 54%;
+}
+#editions[data-edition="0"] [data-leaving] .collection::after {
+  background: radial-gradient(ellipse 28% 44% at 50% 54%,#fff7d7d9,#e7c6956b 52%,#53220f77);
+}
+#editions[data-edition="2"] .collection {
+  --magnify: .016;
+  --focus: 64%;
+}
+#editions[data-edition="2"] [data-leaving] .collection::after {
+  background: linear-gradient(101deg,#130c2666 18%,transparent 43%,#ffebbcbd 53%,transparent 57%,#2e07194d 82%);
+}
+#craft [data-arriving] > div, [data-arriving] .memory, [data-arriving] .gifts {
+  opacity: clamp(0,var(--in) / .34,1);
+}
+#craft [data-arriving] [data-frame], [data-arriving] .memory .set, [data-arriving] .gifts figure {
+  opacity: clamp(0,(var(--in) - .34) / .37,1);
+}
+#craft [data-arriving] > div::before, [data-arriving] .memory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: clamp(0,(1 - var(--in)) * 2.5,1);
+}
+#craft [data-arriving] > div::before {
+  background: radial-gradient(ellipse at 58% 64%,#844727,#47151a 44%,#100305 82%);
+}
+#craft [data-arriving] [data-frame] > img {
+  scale: calc(.965 + .035 * var(--in));
+  transform-origin: 54% 68%;
+}
+#craft[data-edition="Modern"] [data-arriving] [data-frame] > img { scale: none; }
+#craft[data-edition="Heritage"] [data-arriving] > div::before {
+  background: radial-gradient(ellipse at 62% 51%,#cc945d,#6f331a 44%,#1d0507 82%);
+}
+#craft[data-edition="Modern"] [data-arriving] > div::before {
+  background: linear-gradient(104deg,#14091a,#703031 50%,#c38447 59%,#2e1015 76%);
+}
+[data-motion] #craft .reel > div > :not([data-frame]),
+[data-motion] #craft [data-frame] > div:not(:has(img)) { opacity: var(--copy); }
+
+/* The same warmth reaches the shelf from the right, then recedes into satin. */
+#craft [data-leaving] > div::after {
+  background: linear-gradient(119deg,#47241544 16%,#efab5c80 53%,#ffe3abbd 62%,#cb75334d 88%);
+}
+[data-arriving] .memory::before {
+  background: linear-gradient(118deg,#883b1a,#f7d8ad 44%,#ffe3b9 72%,#8b481b);
+}
+[data-motion] .memory .set {
+  scale: calc(1.024 - .024 * var(--in));
+}
+[data-motion] .closing { translate: 0 calc(14px * (1 - var(--in))); }
+[data-leaving] .memory::after {
+  background: linear-gradient(77deg,#390510cd 20%,#63231e52 70%,#42101ac9);
+}
+[data-arriving] .gifts figure { transform: scale(calc(.955 + .045 * var(--in))); }
+[data-arriving] .gifts::after {
+  background: linear-gradient(114deg,transparent 10%,#ffc37440 30%,transparent 48%);
+  opacity: calc(4 * var(--in) * (1 - var(--in)));
+}
+[data-motion] .invitation h2, [data-motion] .invitation .eyebrow { opacity: var(--copy-in); }
+[data-motion] .invitation > :not(h2,.eyebrow) {
+  opacity: clamp(0,(var(--in) - .72) * 3.8,1);
+}

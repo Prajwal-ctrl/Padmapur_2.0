@@ -1,0 +1,111 @@
+{
+  "version": "da59e604ee8bbc29e4463e5b4853abbe1acd9c388ba66af0f965e5d9f3145fba",
+  "folder": ".padmapur-art-002-Ur5Htv",
+  "files": [
+    {
+      "name": "public/lotus/01-naradas-question.webp",
+      "before": null,
+      "after": "569cbdd2af9422effba4fa42d19a11747e49c7ab26a65f9100a02efa7159728c"
+    },
+    {
+      "name": "public/lotus/02-the-falling-lotus.webp",
+      "before": null,
+      "after": "8db7327af88aca7276e717dd51a04b1e3a745d089c070f8ef0cccc79e9bfbf90"
+    },
+    {
+      "name": "public/lotus/03-the-lotus-city.webp",
+      "before": null,
+      "after": "3e499d8ea3f68efc432333351a6877b431ce49f2e694b4382efe11b0910dff15"
+    },
+    {
+      "name": "public/lotus/04-our-nashik.webp",
+      "before": null,
+      "after": "4360d960ea9767e1a8155e259c90da47b72c0379168889dfc9a49e56801692d3"
+    },
+    {
+      "name": "public/lotus/wash.webp",
+      "before": null,
+      "after": "ee2075bd0ffa395bc59b42799598b819786e4b740617449d1319a617721a3633"
+    },
+    {
+      "name": "tests/art.py",
+      "before": "b3baa2e3561df835ef67186071b1fb1caf81fb655dbecedd0e3b5939fa0a1a79",
+      "after": "50f8d719cb47e59fafdc7ed0e3117c7c032530d17cabd1d45eeb696209695065"
+    },
+    {
+      "name": "tests/legend.py",
+      "before": null,
+      "after": "5e35f198bb7b3c8de73a84ec8ac4f10cb1bc3b3cc13cadb88fec9ddabc2f205c"
+    },
+    {
+      "name": "app/components/AtelierStudio.module.css",
+      "before": "5d2eb1854580b7e2dd0a59a5319acfed770c77f172535f28f3172de84a66aa9b",
+      "after": "829eb05f203f600a9c192fce33c24525a3bc91fa479929ea001063d55fe943a8"
+    },
+    {
+      "name": "app/components/AtelierStudio.tsx",
+      "before": "59775b3b772b4c82aac81f83aa1552a25e2a27a7c25a8ceaf13fd65dbc17aa9a",
+      "after": "2fd48f82dc859e02d761dedac9055fc411abb87aa115860634e311f71c2886c6"
+    },
+    {
+      "name": "app/components/LotusLegend.tsx",
+      "before": null,
+      "after": "90a9626d1f88035edd6b2ab5ca13978fc598eb14df26de49509c73e607f26f44"
+    },
+    {
+      "name": "app/components/PaperRiver.tsx",
+      "before": "3f8091344872d326b6cdac98e15ad18cce00f8b5f865b18264764ea531251614",
+      "after": "38d8ce082f056cb0d0603f3189aef3f92f512747dece87008094919a7ccc2e15"
+    },
+    {
+      "name": "app/components/cinematic/CinematicSequence.tsx",
+      "before": "313661bf2b3ed4a1ddb66cd5b1544dee98df1148f4748fe45bd601b61349997d",
+      "after": "bc2c25aa40cae22f51602127c10143fec966d067b7f06da477d617acc9bdee83"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.module.css",
+      "before": "d0f160a1b3639f6ff15372ca19bac189ea3a1a02fe83a82ffa73ae9791e2b402",
+      "after": "f03b3678d2541cc5ab636eb83b266ae85ac03203d235c221ce568c80683c5973"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.tsx",
+      "before": "184ad57b0ed5b2f74b23e1573941557793d375cf32f3aed7c859f1e3f00e2d90",
+      "after": "cdbb45fc68141ae69df65d504b747efaf43d24582fdf6e39171359aa82be5d99"
+    },
+    {
+      "name": "app/globals.css",
+      "before": "6bc90eb04b5ee4b0fc4a105c66d9e102b0b50f6d73d7e14ab328d166c3ef925b",
+      "after": "e93b7d0f5deed6eedc6f43313323275ed395dd1677e6c1ddcc5315d64435644e"
+    },
+    {
+      "name": "app/journey.css",
+      "before": null,
+      "after": "ec6d0b8421354ac96bd499e2fbee349c865bc58864d191bf6bdc144a0359bbda"
+    },
+    {
+      "name": "app/layout.tsx",
+      "before": "340169e5c31d5fe3e3cd961422810cbf15ad4bb9ab7e16ed922a0e7571db48c5",
+      "after": "f0f10572c2ec5480eaeb3b6c01daea556637722cfa6ba6b2f5c0c684010e32b2"
+    },
+    {
+      "name": "app/lib/cinema.ts",
+      "before": "dbd1a474c99cf4b55166cd86ecc0b4c33c1937cbdbaf46657206ee71d18a584a",
+      "after": "cd9beb23e2e06bfce755d025012b102f2c90f4a1ec7fe10a63af5432891c880d"
+    },
+    {
+      "name": "app/lib/cinematic/scrollController.ts",
+      "before": "0b90b61ee6d0cdb1182c586c40237db7a5ae3f6e10ed555e408e861d183fce85",
+      "after": "d957166dafeb0a82c467773c9ccfa584170ecce9ea99277a34b6ed0f6b62914a"
+    },
+    {
+      "name": "app/lib/cinematic/sequence.ts",
+      "before": "90e80300f4d9a2937d3c931b02205b0615d5b65a1514a51d56965d8d52448571",
+      "after": "e8d25ed178acee6bbd5f9ddbe068d975796e9d2c72059bdf800f80ab6a9cbbf7"
+    },
+    {
+      "name": "app/page.tsx",
+      "before": "da6291f139c147671639669fbb96a73697ea763c577c3af96e8c2406a6f4da88",
+      "after": "344a910d6b80fe7b4e571d34454f6378dfbec38dfb11362e9f01834ca021db83"
+    }
+  ]
+}

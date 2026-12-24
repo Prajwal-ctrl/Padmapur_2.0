@@ -1,0 +1,56 @@
+{
+  "version": "653e57eeaad9d458f5bb67b7541c527b69ee94e3bb99bdd0a2c8415140a54f23",
+  "folder": ".padmapur-ux-001-GUP01K",
+  "files": [
+    {
+      "name": "public/atelier/heritage.webp",
+      "before": null,
+      "after": "b9bdb3d121b17a838539ae31999af88d9d385b05cc6f6101e3e4abf41bc10d31"
+    },
+    {
+      "name": "public/atelier/modern.webp",
+      "before": null,
+      "after": "7e4f96913d45aa20e09b2db86f9a4df5576512f9171677290de2226764761072"
+    },
+    {
+      "name": "tests/art.py",
+      "before": null,
+      "after": "b3baa2e3561df835ef67186071b1fb1caf81fb655dbecedd0e3b5939fa0a1a79"
+    },
+    {
+      "name": "tests/ux001.py",
+      "before": null,
+      "after": "609d9e083144f766e316523149cb5cab045adb5c5ac8917fd491d68f9832980f"
+    },
+    {
+      "name": "app/components/AtelierStudio.module.css",
+      "before": "3734e3bb8f026a152b92191470fda463e66bb25d0d7cb13f031936f0b586a4a3",
+      "after": "5d2eb1854580b7e2dd0a59a5319acfed770c77f172535f28f3172de84a66aa9b"
+    },
+    {
+      "name": "app/globals.css",
+      "before": "4e8ce1f190786ee489a57eb60cd4f368c30ccac66e134e0fa643d819fb2b2875",
+      "after": "6bc90eb04b5ee4b0fc4a105c66d9e102b0b50f6d73d7e14ab328d166c3ef925b"
+    },
+    {
+      "name": "app/lib/craftsmanship.ts",
+      "before": null,
+      "after": "cc1bfcf506e23a31712cd600df27f0ea19b0f266ab21fab9ca8577852bacca7f"
+    },
+    {
+      "name": "app/lib/media.ts",
+      "before": "1e56a9e3067578761b2f67ebe731323b443cf061fccac2305431a6f27ecf9106",
+      "after": "cdbe4fb735e6c55c39d120995c1a2a2541552f80c3425e590789ea7d63877c1c"
+    },
+    {
+      "name": "app/page.tsx",
+      "before": "6639a6e887bf0c73e147ff87786cd66b5a0295341b0cfd9e9ef0fa9b0d11800f",
+      "after": "da6291f139c147671639669fbb96a73697ea763c577c3af96e8c2406a6f4da88"
+    },
+    {
+      "name": "app/components/AtelierStudio.tsx",
+      "before": "09f9e18b840f9ad9a1d27e3b8cacc4ea3e172922a82a0544fa3c6c0482cfa844",
+      "after": "59775b3b772b4c82aac81f83aa1552a25e2a27a7c25a8ceaf13fd65dbc17aa9a"
+    }
+  ]
+}

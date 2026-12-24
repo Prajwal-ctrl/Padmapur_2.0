@@ -1,0 +1,41 @@
+{
+  "version": "d0ed4c538b2e7683840c8e888709acacf7f7affba1283a63dbb779e2fe89308f",
+  "folder": ".padmapur-intro-7eHp77",
+  "files": [
+    {
+      "name": "app/components/cinematic/CinematicSequence.module.css",
+      "before": "f3140b6a545b953d625a3e3c3b8b76aa250349be0088a49ee0e0a69507a10f68",
+      "after": "8ebcfa177915c5938239c7e685ff1dee50c59ffc48cf68974ac5aaed19424e34"
+    },
+    {
+      "name": "app/components/cinematic/CinematicSequence.tsx",
+      "before": "5b8c93ed6efe7c7543533adbe2724903fdb50f31b7409e32100cff15ca805f96",
+      "after": "3327d7c2aca5eab757ea0598c7effe1b7b398a782d0f98d4cb71edff42ff98bc"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.module.css",
+      "before": null,
+      "after": "10302bf6155f620ed0428eb626f3c886a9da23a69a235b0b6d4f5df2f73ac034"
+    },
+    {
+      "name": "app/components/cinematic/OpeningFilm.tsx",
+      "before": null,
+      "after": "8380ea7e82346046b084a0cca54a058b088db6766292886ca4eb60fb47c0f134"
+    },
+    {
+      "name": "app/lib/cinema.ts",
+      "before": "051ce302650383333e43cca6338641f379246360f887cfcc423be5862fc5841f",
+      "after": "9e23829b0b566a5f6e3763d5b406e21584a08e883c9cd14c26bfacb2daa8a457"
+    },
+    {
+      "name": "app/lib/cinematic/sequence.ts",
+      "before": "b662f5e70ea8037b0d1fb07ad4b4cdfa7fd3ea01fa0e5e50fadea76fa9f91bbe",
+      "after": "e4f74d25b11e55ccb5adae01f5dead5b47b4f73d5e887e812192867c9eb3f9cf"
+    },
+    {
+      "name": "app/page.tsx",
+      "before": "983192b0308c3179905dce7ab0c74690eac31e1694d4bced15c94821739939a8",
+      "after": "808e399d2a4406f69a582b4586b8f92a8c3153604c7d9769400e99acfa6c5e9d"
+    }
+  ]
+}

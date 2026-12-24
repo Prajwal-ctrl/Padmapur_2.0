@@ -1,0 +1,58 @@
+import { clamp, config, type Manifest } from "./cinematicConfig";
+
+// Keep the geometry independent of pacing. The native page scroll may
+// start above this sequence or end below it in a future embedded route.
+export class ScrollController {
+  private distance = 0;
+  private last = 0;
+  constructor(
+    private track: HTMLElement,
+    private viewport: HTMLElement,
+  ) {}
+
+  read() {
+    const rect = this.track.getBoundingClientRect();
+    const distance = Math.max(
+      1,
+      rect.height - this.viewport.getBoundingClientRect().height,
+    );
+    const resized = this.distance !== 0 && distance !== this.distance;
+    this.distance = distance;
+    if (resized && this.last >= 0 && this.last <= 1) {
+      // Store the fraction before the browser clamps scrollY on rotation.
+      const top = window.scrollY + rect.top + this.last * distance;
+      window.scrollTo({ top, behavior: "instant" });
+      return this.last;
+    }
+    this.last = -rect.top / distance;
+    return clamp(this.last);
+  }
+}
+
+export function paint(
+  ctx: CanvasRenderingContext2D,
+  image: CanvasImageSource,
+  manifest: Manifest,
+) {
+  const canvas = ctx.canvas;
+  const fit = canvas.closest("#film") ? Math.max : Math.min;
+  const scale = fit(
+    canvas.clientWidth / manifest.width,
+    canvas.clientHeight / manifest.height,
+  );
+  if (!scale) return;
+  // Keep a source-aspect backing store. CSS handles the surrounding matte
+  // without allocating a second full-height portrait bitmap.
+  const density = Math.min(
+    1,
+    scale * Math.min(window.devicePixelRatio || 1, config.pixelRatioLimit),
+  );
+  const width = Math.max(1, Math.round(manifest.width * density));
+  const height = Math.max(1, Math.round(manifest.height * density));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+    ctx.imageSmoothingQuality = "high";
+  }
+  ctx.drawImage(image, 0, 0, width, height);
+}

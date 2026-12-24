@@ -1,0 +1,36 @@
+export { asset } from "./media";
+
+// Keep header colours in step with the artwork without React re-renders.
+export function cinema() {
+  const header = document.querySelector("header")!;
+  const scenes = Array.from(document.querySelectorAll<HTMLElement>("main > section, #film, footer"));
+  const opening = document.getElementById("top")!;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let raf = 0;
+  function paint() {
+    raf = 0;
+    const cut = header.offsetHeight / 2;
+    const rect = opening.getBoundingClientRect();
+    const scene = scenes.find(el => el.getBoundingClientRect().bottom > cut);
+    const name = scene?.id || "footer";
+    if (header.dataset.scene !== name) {
+      header.dataset.scene = name;
+      header.dataset.tone = scene?.dataset.tone || (name === "film" ? "dark" : "light");
+    }
+    if (rect.bottom >= 0)
+      opening.style.setProperty("--drift", motion.matches ? "0px" : Math.max(0, -rect.top * 0.21) + "px");
+  }
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(paint);
+  }
+  paint();
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
+  motion.addEventListener("change", schedule);
+  return () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+    motion.removeEventListener("change", schedule);
+  };
+}

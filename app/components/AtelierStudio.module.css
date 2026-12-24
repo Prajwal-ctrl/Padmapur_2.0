@@ -1,0 +1,488 @@
+.studio {
+  --champagne: #edc28c;
+  --side: 4.5%;
+  position: relative;
+  isolation: isolate;
+  /* A detail caption moving into the portrait must never anchor the page. */
+  overflow-anchor: none;
+  height: max(100svh, 530px);
+  color: #fff2d9;
+  font: clamp(15px, 1.3vw, 23px)/1.45 DM, sans-serif;
+}
+.stage {
+  container-type: size;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #100305;
+}
+.studio button, .studio a {
+  gap: 0.8em;
+  color: inherit;
+}
+.studio :is(button, a):hover {
+  color: var(--champagne);
+  opacity: 1;
+}
+.view, .view::after, .plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.view {
+  outline: none;
+  isolation: isolate;
+}
+.plate {
+  object-fit: cover;
+  object-position: left;
+}
+.view::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, #0e0004e8 0, transparent 24%, transparent 72%, #0e0004ed 100%),
+    linear-gradient(90deg, #10000385, transparent 38%);
+}
+.view[data-frame="2"]::after {
+  background: linear-gradient(180deg, #0e0004cc, transparent 24%, transparent 70%, #0e0004ed),
+    linear-gradient(90deg, #130406 0%, #140305da 27%, transparent 64%);
+}
+.view[data-frame="2"] .plate {
+  object-position: 25% 50%;
+}
+.words {
+  position: absolute;
+  inset: 52% auto auto var(--side);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+.caption {
+  font: 500 clamp(10px, .88cqw, 16px)/1.4 DM, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+.view h2 {
+  font: 400 min(7.1cqw, 13cqh)/1.05 Bodoni, serif;
+  letter-spacing: -.038em;
+  margin: 3.6cqh 0 6cqh -.04em;
+}
+.explore svg, .angles button, .dial span {
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+}
+.explore svg {
+  width: clamp(42px, 3.4cqw, 70px);
+  height: auto;
+  color: var(--champagne);
+  padding: .72em;
+  stroke-width: 1.45;
+}
+.tools {
+  position: absolute;
+  inset: auto var(--side) max(3cqh, 12px) var(--side);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(18px, 4cqw, 110px);
+  font-size: clamp(14px, 1.15cqw, 21px);
+}
+.tools a:first-child {
+  margin-right: auto;
+}
+.tools a:last-child {
+  margin-left: auto;
+}
+.tools button {
+  position: relative;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.tools button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--champagne);
+}
+.tools a svg, .portrait button svg {
+  stroke-width: 1.4;
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--champagne);
+}
+
+/* Pin the light dial to the seal rather than the viewport edge.
+   Its centre in the source photograph is at 62.7%, 47.6%. */
+.medal {
+  position: absolute;
+  top: 49%;
+  left: 64%;
+  width: min(43cqw, 62cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.medal img {
+  position: absolute;
+  width: 278%;
+  max-width: none;
+  left: -124.3%;
+  top: -24.45%;
+  mask-image: linear-gradient(to right, transparent, black 42%, black 93%, transparent);
+  user-select: none;
+}
+.view[data-frame="1"]::after {
+  background: linear-gradient(180deg, #100303f3, transparent 22%, transparent 76%, #100103f5),
+    linear-gradient(90deg, #100305e6, transparent 50%);
+}
+.sheen {
+  position: absolute;
+  inset: -1%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 81% 50%, #ffdf8dab, transparent 45%, #2f071489 90%);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+}
+.angles {
+  margin-top: 3cqh;
+  display: flex;
+  align-items: center;
+}
+.angles span {
+  width: 4.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.angles button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+.angles button:disabled {
+  opacity: .42;
+  cursor: default;
+}
+.angles svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.4;
+}
+.dial {
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  height: 136%;
+  width: 73.67%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 5% 100%, 50% 68%, 50% 32%);
+}
+.dial:active {
+  cursor: grabbing;
+}
+.dial > svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffdfac;
+  stroke-width: .48;
+  filter: drop-shadow(0 1px 1px #1a0606);
+}
+.dial span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: clamp(36px, 3.3cqw, 62px);
+  aspect-ratio: 1;
+  background: #301210;
+}
+.dial span svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.4;
+}
+.dial:focus-visible {
+  outline: none;
+}
+.dial:focus-visible span {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+/* A complete bottle should fit between the title halves at every size. */
+.view[data-frame="3"] .plate {
+  width: auto;
+  max-width: none;
+  left: 50%;
+  top: 4%;
+  height: 93%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to right, transparent, black 8% 92%, transparent);
+}
+.view[data-frame="3"]::after {
+  background: linear-gradient(180deg, #0d0102 4%, transparent 14% 80%, #0e0004 97%);
+}
+.portrait h2 {
+  font-size: min(8.2cqw, 14.7cqh);
+  margin: 0;
+}
+.portrait h2 span, .portrait p, .portrait button, .gifting {
+  position: absolute;
+  z-index: 1;
+  left: 64%;
+}
+.portrait h2 span {
+  bottom: 48%;
+}
+.portrait h2 span:first-child, .portrait p {
+  left: auto;
+  right: 64%;
+}
+.portrait p {
+  top: 58%;
+  margin-top: 12px;
+}
+.portrait button {
+  top: 58%;
+  border-bottom: 1px solid var(--champagne);
+}
+.gifting {
+  top: calc(58% + 56px);
+  font-size: .84em;
+}
+@container (aspect-ratio < 6/5) {
+  .view[data-frame="0"] .plate, .view[data-frame="2"] .plate {
+    height: 62%;
+    object-position: 72% center;
+  }
+  .view::after, .view[data-frame="1"]::after, .view[data-frame="2"]::after {
+    background: linear-gradient(180deg, #120405f0, transparent 18% 41%, #100305 62%);
+  }
+  .words {
+    top: 72%;
+    right: var(--side);
+    text-align: center;
+  }
+  .view h2 {
+    font-size: min(11cqw, 8cqh);
+    margin: 1.4cqh 0;
+  }
+  .angles {
+    margin-top: 1.4cqh;
+    justify-content: center;
+  }
+  .medal {
+    width: min(63cqw, 37cqh);
+    top: 33%;
+    left: 46%;
+  }
+  .view[data-frame="1"]::after {
+    background: linear-gradient(180deg, #100305 2%, transparent 16% 49%, #100305 62%);
+  }
+  .view[data-frame="1"] .words {
+    top: 73%;
+  }
+  .tools {
+    justify-content: space-evenly;
+    bottom: 2cqh;
+    gap: 1.6cqw;
+    font-size: clamp(12px, 3.28cqw, 17px);
+  }
+  .tools a {
+    display: none;
+  }
+  .view[data-frame="3"] .plate {
+    height: 73%;
+    top: 13%;
+  }
+  .view[data-frame="3"]::after {
+    background: linear-gradient(180deg, #100305 13%, transparent 20% 71%, #100305 85%);
+  }
+  .portrait h2 {
+    position: absolute;
+    z-index: 1;
+    top: max(11cqh, var(--bar));
+    width: 100%;
+    font-size: min(9cqw, 6cqh);
+    text-align: center;
+    margin: 0;
+  }
+  .portrait h2 span, .portrait h2 span:first-child {
+    position: static;
+  }
+  .portrait p {
+    display: none;
+  }
+  .portrait button, .gifting {
+    top: 79%;
+    left: auto;
+    right: 53%;
+    font-size: clamp(13px, 3.65cqw, 18px);
+  }
+  .studio .gifting {
+    left: 53%;
+    right: auto;
+  }
+}
+/* Use the original portrait outlines and align the photographed detail with
+   the light. Percentages on translateY refer to the full source image. */
+.studio:not([data-edition="Royal"]) .view {
+  --light-x: 67%;
+  --light-y: 46%;
+  background: radial-gradient(ellipse at var(--light-x) var(--light-y), #91392d, #410f15 38%, #100305 78%);
+}
+/* Hold the toolbar and header against a darker edge of the lit portrait. */
+.studio:not([data-edition="Royal"]) .view:not([data-frame="3"])::after {
+  background: linear-gradient(180deg, #100305ef, #100305a8 8%, transparent 22% 77%, #100305bc 92%, #100305);
+}
+.crop {
+  position: absolute;
+  left: var(--light-x);
+  top: var(--light-y);
+  width: auto;
+  height: min(164cqw, 270cqh);
+  aspect-ratio: 1122 / 1402;
+  transform: translate(-50%, -59.2%);
+  user-select: none;
+}
+.studio[data-edition="Heritage"] .view[data-frame="1"] .crop {
+  height: min(144cqw, 226cqh);
+  transform: translate(-50%, -33%);
+}
+.studio[data-edition="Modern"] .view[data-frame="0"] .crop {
+  height: 99cqh;
+  top: 49%;
+  transform: translate(-50%, -48.8%);
+}
+.view[data-frame="2"] .crop {
+  height: min(198cqw, 320cqh);
+  transform: translate(-50%, -14%);
+}
+.studio[data-edition="Modern"] .view[data-frame="2"] .crop {
+  top: 36%;
+  transform: translate(-50%, -10.4%);
+}
+.studio:not([data-edition="Royal"]) .view[data-frame="3"] {
+  --light-x: 50%;
+  --light-y: 48%;
+}
+.view[data-frame="3"] .crop {
+  height: 86cqh;
+  transform: translate(-50%, -48.8%);
+}
+.studio:not([data-edition="Royal"]) .view[data-frame="3"]::before,
+.studio[data-edition="Modern"] .view[data-frame="0"]::before {
+  content: "";
+  position: absolute;
+  top: 81%;
+  left: var(--light-x);
+  transform: translateX(-50%);
+  width: 44cqh;
+  height: 9cqh;
+  background: radial-gradient(ellipse, #100305, transparent 68%);
+}
+.studio[data-edition="Modern"] .view[data-frame="0"]::before {
+  top: 87%;
+}
+.words h2 {
+  white-space: pre-line;
+}
+.crop ~ .words h2 {
+  max-width: 39cqw;
+  font-size: min(6cqw, 11cqh);
+  text-wrap: balance;
+}
+@container (aspect-ratio < 6/5) {
+  .studio:not([data-edition="Royal"]) .view {
+    --light-x: 50%;
+    --light-y: 32%;
+  }
+  .studio:not([data-edition="Royal"]) .view:not([data-frame="3"])::after {
+    background: linear-gradient(180deg, #100305f2, #10030599 8%, transparent 18% 41%, #100305 62%);
+  }
+  .crop, .studio[data-edition="Heritage"] .view[data-frame="1"] .crop {
+    height: min(252cqw, 165cqh);
+  }
+  .view[data-frame="2"] .crop {
+    height: min(340cqw, 228cqh);
+  }
+  .studio[data-edition="Modern"] .view[data-frame="2"] .crop {
+    top: 30%;
+  }
+  .studio[data-edition="Modern"] .view[data-frame="0"] .crop {
+    top: 34%;
+    height: 57cqh;
+  }
+  .studio[data-edition="Modern"] .view[data-frame="0"]::before {
+    top: 54%;
+  }
+  .view[data-frame="3"] .crop {
+    height: 65cqh;
+  }
+  .studio:not([data-edition="Royal"]) .view[data-frame="3"]::before {
+    top: 72%;
+  }
+  .words h2 {
+    white-space: normal;
+  }
+  .crop ~ .words h2 {
+    max-width: none;
+    font-size: min(9.5cqw, 7.2cqh);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate, .medal, .crop, .crop ~ .words {
+    animation: develop .36s ease-out;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: .52;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-height:530px) and (min-aspect-ratio:6/5) {
+  .studio {
+    height: max(100svh,360px);
+    font-size: 14px;
+  }
+  .tools {
+    bottom: 1.2cqh;
+    gap: 2cqw;
+    font-size: 13px;
+  }
+  .view h2 {
+    font-size: min(6.25cqw,12cqh);
+    margin: 2cqh 0 3cqh;
+  }
+  .view[data-frame="3"] .plate {
+    height: 88%;
+    top: 4%;
+  }
+  .portrait button {
+    top: 50%;
+  }
+  .portrait p {
+    top: 51%;
+  }
+  .gifting {
+    top: calc(50% + 46px);
+  }
+  .angles {
+    margin-top: 1.5cqh;
+  }
+  .words {
+    top: 51%;
+  }
+}
+@media (max-width:680px) {
+  .tools a {
+    display: none;
+  }
+}

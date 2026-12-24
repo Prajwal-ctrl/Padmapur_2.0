@@ -1,0 +1,125 @@
+.opening canvas,.opening img {
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(0deg,rgba(15,9,8,.83),transparent 45%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 var(--edge) max(5svh,24px);
+}
+.overlay :is(a,button) {
+  pointer-events: auto;
+}
+.story {
+  position: relative;
+  min-width: 45%;
+}
+.story > span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  min-width: max-content;
+}
+.skip {
+  min-width: 11em;
+  justify-content: flex-end;
+}
+.story h2 {
+  font: 400 clamp(42px,4.8vw,95px)/1.04 Lora,serif;
+  letter-spacing: -.035em;
+  margin: 0 0 2.5vh;
+}
+.story > span {
+  color: #ffe9ca;
+}
+.story button {
+  gap: 14px;
+}
+.story button span {
+  font: 13px monospace;
+  color: #ffe9ca;
+}
+.story button svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.overlay:not([data-offering]) h2,.overlay:not([data-offering]) button,
+.overlay[data-offering] .story > span,
+.overlay:not([data-end]) .skip span:nth-child(2),
+.overlay[data-end] .skip span:first-child {
+  display: none;
+}
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(var(--played,0));
+  transform-origin: left;
+  background: var(--gold);
+}
+.toCollection {
+  position: absolute;
+  top: calc(var(--bar) + 4px);
+  right: var(--edge);
+  font-size: .85rem;
+  text-shadow: 0 1px 6px #100707,0 0 18px black;
+}
+.opening[data-manual=true] .overlay {
+  padding-bottom: 96px;
+}
+.opening[data-manual=true] .story > span {
+  display: none;
+}
+.opening[data-manual=true] .story h2 {
+  font-size: clamp(25px,5vh,49px);
+}
+.opening [role=status] {
+  z-index: 2;
+  top: var(--bar);
+}
+@media (max-width:680px) {
+  .overlay {
+    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+  .overlay .skip {
+    justify-content: flex-end;
+    align-self: flex-end;
+  }
+  .overlay {
+    background: linear-gradient(0deg,#100705c9,transparent 50%);
+  }
+}
+@media(max-height:480px) {
+  .story h2 {
+    font-size: 6vh;
+    margin: 0;
+  }
+  .overlay {
+    padding-bottom: 16px;
+  }
+  .opening[data-manual=true] .overlay {
+    padding-bottom: 70px;
+  }
+}
+
+/* The poster fills the first decode even on a fast jump from the cover. */
+.opening div[data-loading="true"] {
+  background: center / cover url(/cinematic/godavari-v2/frames/padmapur-0001.webp);
+}
+.opening div[data-loading="true"] canvas {
+  opacity: 0;
+}

@@ -1,0 +1,171 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  config,
+  frameUrl,
+  type FrameState,
+  type Manifest,
+} from "../../lib/cinematic/cinematicConfig";
+import { startSequence } from "../../lib/cinematic/sequence";
+import styles from "./CinematicSequence.module.css";
+
+type Connection = EventTarget & { saveData?: boolean };
+type Props = {
+  manifest: Manifest;
+  base: string;
+  onFrame?: (state: FrameState) => void;
+};
+
+export default function CinematicSequence({ manifest, base, onFrame }: Props) {
+  const track = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const retry = useRef<HTMLDivElement>(null);
+  const player = useRef<ReturnType<typeof startSequence> | null>(null);
+  const [manual, setManual] = useState<boolean | null>(null);
+  const [chapter, setChapter] = useState(0);
+  const [fallback, setFallback] = useState(false);
+  const callback = useRef(onFrame);
+  callback.current = onFrame;
+
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: Connection })
+      .connection;
+    const sync = () => setManual(motion.matches || !!connection?.saveData);
+    motion.addEventListener("change", sync);
+    connection?.addEventListener("change", sync);
+    sync();
+    return () => {
+      motion.removeEventListener("change", sync);
+      connection?.removeEventListener("change", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (manual === null || fallback) return;
+    const context = canvas.current?.getContext("2d", { alpha: false });
+    if (!context) {
+      setFallback(true);
+      return;
+    }
+    const view = stage.current!;
+    const surface = canvas.current!;
+    const retryPanel = retry.current!;
+    let lastStatus = "",
+      lastLabel = "";
+    player.current = startSequence({
+      manifest,
+      base,
+      manual,
+      context,
+      track: track.current!,
+      stage: view,
+      onChange(state) {
+        if (state.status !== lastStatus) {
+          lastStatus = state.status;
+          view.dataset.loading = String(state.status === "loading");
+          retryPanel.hidden = state.status !== "unavailable";
+        }
+        if (lastLabel !== state.chapter.name) {
+          lastLabel = state.chapter.name;
+          surface.setAttribute("aria-label", "Padmapur — " + lastLabel);
+        }
+        callback.current?.(state);
+      },
+    });
+    return () => {
+      player.current?.dispose();
+      player.current = null;
+    };
+  }, [manifest, base, manual, fallback]);
+  useEffect(() => {
+    if (manual) player.current?.select(chapter);
+  }, [chapter, manual]);
+
+  const poster = (
+    <img
+      src={frameUrl(base, manifest, manifest.posterFrame)}
+      alt="Padmapur Kumbha Jal collection"
+      className={styles.frame}
+    />
+  );
+  return (
+    <main
+      ref={track}
+      className={styles.sequence}
+      data-cinematic=""
+      data-manual={!!manual || fallback}
+      style={{
+        height:
+          manual || fallback
+            ? "100dvh"
+            : "calc(100dvh + " + config.scrollScreens * 100 + "svh)",
+      }}
+      aria-label="Padmapur — From the Godavari to your home"
+    >
+      <div className={styles.stage} ref={stage} data-loading="true">
+        {fallback ? (
+          poster
+        ) : (
+          <>
+            <canvas
+              ref={canvas}
+              className={styles.frame}
+              role="img"
+              aria-label="Padmapur film"
+              aria-describedby="cinematic-help"
+            />
+            <span id="cinematic-help" className={styles.sr}>
+              {manual
+                ? "Choose a chapter to view its still image."
+                : "Scroll down or up, or use the arrow keys, to move forward and backward through the film."}
+            </span>
+            <div aria-hidden="true" className={styles.loader} />
+            <div className={styles.error} hidden ref={retry} role="status">
+              <span>This frame is unavailable.</span>
+              <button type="button" onClick={() => player.current?.retry()}>
+                Retry
+              </button>
+            </div>
+            {manual && (
+              <div
+                className={styles.stills}
+                role="group"
+                aria-label="Story stills"
+              >
+                <button
+                  aria-label="Previous chapter"
+                  disabled={!chapter}
+                  onClick={() => setChapter((c) => c - 1)}
+                >
+                  ←
+                </button>
+                <select
+                  aria-label="Chapter"
+                  value={chapter}
+                  onChange={(e) => setChapter(Number(e.target.value))}
+                >
+                  {manifest.chapters.map((c, i) => (
+                    <option key={c.firstFrame} value={i}>
+                      {String(i + 1).padStart(2, "0")} · {c.name}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  aria-label="Next chapter"
+                  disabled={chapter === manifest.chapters.length - 1}
+                  onClick={() => setChapter((c) => c + 1)}
+                >
+                  →
+                </button>
+              </div>
+            )}
+            <noscript>{poster}</noscript>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

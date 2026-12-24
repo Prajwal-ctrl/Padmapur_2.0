@@ -1,0 +1,76 @@
+"use client";
+
+import { useRef, type MouseEvent } from "react";
+import { ArrowDown, ArrowDownRight } from "lucide-react";
+import manifest from "../../../public/cinematic/godavari-v2/manifest.json";
+import type { FrameState } from "../../lib/cinematic/cinematicConfig";
+import Lotus from "../Lotus";
+import CinematicSequence from "./CinematicSequence";
+import styles from "./OpeningFilm.module.css";
+
+function skipFilm(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const hero = document.getElementById("top");
+  if (!hero) return;
+  event.preventDefault();
+  // Avoid sweeping through twelve screens of frames on a skip.
+  window.scrollTo({
+    top: window.scrollY + hero.getBoundingClientRect().top,
+    behavior: "instant",
+  });
+  document
+    .querySelector<HTMLElement>("header .brand")
+    ?.focus({ preventScroll: true });
+}
+
+export default function OpeningFilm() {
+  const overlay = useRef<HTMLDivElement>(null);
+  function update({ progress, displayed, target }: FrameState) {
+    const node = overlay.current;
+    if (!node) return;
+    const opening = manifest.chapters[0];
+    const fade =
+      ((displayed ?? target) - opening.firstFrame) /
+      (opening.lastFrame - opening.firstFrame);
+    // Ease the landscape out of the opening title. Never crop a product
+    // frame or enlarge the horizontal film on a portrait screen.
+    let scale = 1;
+    if (fade < 0.8 && node.clientWidth > node.clientHeight) {
+      const ratio = (node.clientWidth * manifest.height) /
+        (node.clientHeight * manifest.width);
+      const cover = Math.min(1.19, Math.max(ratio, 1 / ratio));
+      scale += (cover - 1) * (1 - fade / 0.8);
+    }
+    node.parentElement?.style.setProperty("--landscape", String(scale));
+    node.style.setProperty("--title", String(Math.max(0, 1 - fade * 2.7)));
+    node.style.setProperty("--played", String(progress));
+    node.toggleAttribute("data-end", target === manifest.lastFrame);
+  }
+
+  return (
+    <CinematicSequence
+      embedded
+      manifest={manifest}
+      base="/cinematic/godavari-v2"
+      className={styles.opening}
+      onFrame={update}
+    >
+      <div className={styles.overlay} ref={overlay}>
+        <a className={styles.skip} href="#top" onClick={skipFilm}>
+          <span>Skip intro</span>
+          <span>Enter Padmapur</span>
+          <ArrowDownRight aria-hidden="true" />
+        </a>
+        <div className={styles.title} aria-hidden="true">
+          <Lotus />
+          <span>Padmapur</span>
+          <small>Kumbha Jal</small>
+        </div>
+        <div className={styles.cue} aria-hidden="true">
+          Scroll to begin <ArrowDown />
+        </div>
+        <div className={styles.progress} aria-hidden="true" />
+      </div>
+    </CinematicSequence>
+  );
+}

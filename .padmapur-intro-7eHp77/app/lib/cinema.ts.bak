@@ -1,0 +1,94 @@
+export { asset } from "./media";
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+export function cinema() {
+  const scenes = Array.from(
+    document.querySelectorAll<HTMLElement>("main section"),
+  );
+  const root = document.documentElement,
+    header = document.querySelector("header")!;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const lite = !!(
+    navigator as Navigator & { connection?: { saveData: boolean } }
+  ).connection?.saveData;
+  const studies = Array.from(document.querySelectorAll<HTMLElement>(".study"));
+  const nav = Array.from(header.querySelectorAll("nav a"));
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const still = reduce.matches || lite;
+    root.classList.toggle("still", still);
+    const bar = header.offsetHeight,
+      h = innerHeight;
+    const bounds = scenes.map((s) => s.getBoundingClientRect());
+    const positions = studies.map((el) => el.getBoundingClientRect());
+    positions.forEach((r, i) => {
+      if (r.bottom >= 0 && r.top < h)
+        studies[i].style.setProperty(
+          "--depth",
+          String(still ? 0 : (r.top + r.height / 2 - h / 2) / h),
+        );
+    });
+    header.style.setProperty(
+      "--read",
+      String(clamp(scrollY / Math.max(1, root.scrollHeight - h))),
+    );
+    header.classList.toggle("solid", scrollY > 48);
+    let id = "";
+    scenes.forEach((s, i) => {
+      const rect = bounds[i];
+      if (rect.top <= h * 0.48) id = s.id;
+      if (rect.bottom < -50 || rect.top > h + 50) return;
+      const y = rect.top - bar;
+      const p = still ? 1 : clamp(-y / Math.max(1, rect.height - h + bar));
+      const shift = still ? 0 : Math.max(-1, Math.min(1, y / h));
+      s.style.setProperty("--p", String(p));
+      s.style.setProperty("--shift", String(shift));
+      s.style.setProperty("--leave", String(still ? 0 : clamp(-y / h)));
+      if (s.id === "lotus")
+        s.style.setProperty(
+          "--match",
+          String(still ? 0 : clamp((p - 0.54) / 0.4)),
+        );
+      if (s.id === "bottle") {
+        s.style.setProperty(
+          "--beam",
+          String(still ? 1 : clamp(0.045 + 1.105 * p)),
+        );
+        s.style.setProperty(
+          "--exit",
+          String(still ? 0 : clamp((p - 0.9) * 10)),
+        );
+      }
+    });
+    const active =
+      (
+        { lotus: "story", bottle: "craft", home: "editions" } as Record<
+          string,
+          string
+        >
+      )[id] || id;
+    nav.forEach((link) => {
+      if (link.getAttribute("href") === "#" + active)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  const schedule = () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  };
+  const ro = new ResizeObserver(schedule);
+  scenes.forEach((s) => ro.observe(s));
+  const events = ["scroll", "resize", "pageshow", "hashchange"];
+  events.forEach((e) =>
+    window.addEventListener(e, schedule, { passive: true }),
+  );
+  reduce.addEventListener("change", schedule);
+  update();
+  return () => {
+    ro.disconnect();
+    cancelAnimationFrame(raf);
+    events.forEach((e) => window.removeEventListener(e, schedule));
+    reduce.removeEventListener("change", schedule);
+    root.classList.remove("still");
+  };
+}
