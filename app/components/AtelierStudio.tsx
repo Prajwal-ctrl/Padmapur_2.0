@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { ArrowLeft, ArrowRight, Sun } from "lucide-react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type KeyboardEvent, type PointerEvent } from "react";
+import { ArrowLeft, ArrowRight, Minus, Plus, Sun } from "lucide-react";
 import css from "./AtelierStudio.module.css";
-import { asset, type Edition } from "../lib/media";
+import { asset, editions, inspectLabel, portraitStyle, type Edition } from "../lib/media";
+import { editionAnchor, visitEdition } from "../lib/cinema";
+import { plateKey, studioTrack, visitDetail, type StudioPaint } from "../lib/studioTrack";
 import { craftsmanship } from "../lib/craftsmanship";
 
-function LightStudy({ name, src, alt }: { name: string; src: string; alt: string }) {
+function LightStudy() {
   const [angle, setAngle] = useState(30);
   const radians = angle * Math.PI / 180;
   const move = (degrees: number) => setAngle(Math.min(60, Math.max(-60, Math.round(degrees))));
@@ -18,7 +20,6 @@ function LightStudy({ name, src, alt }: { name: string; src: string; alt: string
   return (
     <>
       <div className={css.medal}>
-        <img src={src} alt={alt} loading="lazy" />
         <div className={css.sheen} style={{ transform: "rotate(" + -angle + "deg)" }} />
         <div
           role="slider"
@@ -60,45 +61,73 @@ function LightStudy({ name, src, alt }: { name: string; src: string; alt: string
           </span>
         </div>
       </div>
-      <div className={css.words}>
-        <p className={css.caption}>{name}</p>
-        <h2>The seal</h2>
-        <p>Move the light across the lotus.</p>
-        <div className={css.angles}>
-          <button aria-label="Decrease light angle" disabled={angle === -60} onClick={() => move(angle - 10)}><ArrowLeft /></button>
+      <div className={css.angles}>
+          <button aria-label="Decrease light angle" disabled={angle === -60} onClick={() => move(angle - 10)}><Minus /></button>
           <span aria-hidden="true">{angle}°</span>
-          <button aria-label="Increase light angle" disabled={angle === 60} onClick={() => move(angle + 10)}><ArrowRight /></button>
-        </div>
+          <button aria-label="Increase light angle" disabled={angle === 60} onClick={() => move(angle + 10)}><Plus /></button>
       </div>
     </>
   );
 }
 
-type Props = { edition: Edition; onInspect: (button: HTMLButtonElement) => void };
+type Props = {
+  edition: Edition;
+  onInspect: (button: HTMLButtonElement) => void;
+  productIndex: number;
+  onContinue: (destination:"home" | "hospitality") => void;
+  studios: Map<string, StudioPaint>;
+};
 
 export default function AtelierStudio(props: Props) {
   const { edition } = props;
-  // The navigation tracks this section by DOM reference. Reset only the inner controls.
+  const views = craftsmanship[edition.id];
   return (
-    <section id="craft" className={css.studio} data-tone="dark" data-edition={edition.id}
-      aria-label={edition.name + " craftsmanship"}>
+    <section id={editionAnchor(props.productIndex,"craft")} data-chapter="craft" data-product={props.productIndex}
+      tabIndex={-1} className={css.studio} data-tone="dark" data-edition={edition.id}
+      style={{"--moves":views.length-1} as CSSProperties} aria-label={edition.name + " craftsmanship"}>
       <div className="reel">
-        <div className={css.stage}>
-            <Details key={edition.id} {...props} />
-        </div>
+        <Details key={edition.id} {...props} />
       </div>
     </section>
   );
 }
 
-function Details({ edition, onInspect }: Props) {
+function Details({ edition, onInspect, productIndex, onContinue, studios }: Props) {
+  const next = editions[productIndex+1];
+  function shortcut(e: MouseEvent<HTMLAnchorElement>, destination: "home" | "hospitality") {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onContinue(destination);
+  }
   const [index, setIndex] = useState(0);
-  const detail = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const views = craftsmanship[edition.id];
   const view = views[index];
-  const [first, second] = edition.name.split(" ");
-  const crop = edition.id !== "Royal";
+  const plates = views.filter((v,i)=>views.findIndex(x=>plateKey(x)===plateKey(v))===i);
+  const royal = edition.id === "Royal";
+  useLayoutEffect(()=>{
+    const el = stage.current!;
+    const track = el.closest("section")!;
+    const paint = studioTrack(el,edition,setIndex);
+    studios.set(track.id,paint);
+    paint(track.getBoundingClientRect(),!!track.closest("[data-motion]"));
+    // Adjacent prints only. Shared portraits need a single decode.
+    const observer = new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      for(const img of Array.from(el.querySelectorAll("img")).slice(0,2)){
+        img.loading = "eager";
+        void img.decode().catch(()=>{});
+      }
+    },{rootMargin:"90% 0px"});
+    observer.observe(track);
+    return ()=>{ observer.disconnect(); studios.delete(track.id); };
+  },[edition,studios]);
 
+  function visit(i: number, keyboard = false) {
+    visitDetail(stage.current!.closest("section")!,i,views.length,
+      keyboard || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
   function navigate(event: KeyboardEvent<HTMLButtonElement>, current: number) {
     let next: number;
     switch (event.key) {
@@ -109,54 +138,59 @@ function Details({ edition, onInspect }: Props) {
       default: return;
     }
     event.preventDefault();
-    setIndex(next);
+    visit(next,true);
     event.currentTarget.parentElement?.querySelectorAll("button")[next]?.focus({ preventScroll: true });
   }
 
   return (
-    <>
-      <div className={css.view} ref={detail} role="group" aria-label={view.label} tabIndex={-1} data-frame={index}>
-        {"dial" in view ? <LightStudy name={edition.name} src={view.src} alt={view.alt} /> : (
-          <>
-            <img key={view.src} className={crop ? css.crop : css.plate} loading="lazy" src={view.src}
-              alt={view.alt} draggable="false"
-              style={crop ? { clipPath: "url(#cut" + edition.id + ")" } : undefined}
-              onError={event => {
-                const img = event.currentTarget;
-                if (crop && img.getAttribute("src") !== asset(edition.img)) img.src = asset(edition.img);
-              }} />
-            {"full" in view ? (
-              <div key="portrait" className={css.portrait}>
-                <h2><span>{first}</span>{second && <> <span>{second}</span></>}</h2>
-                <p className={css.caption}>Nashik &nbsp; / &nbsp; Simhastha 2027</p>
-                <button onClick={(e) => onInspect(e.currentTarget)} aria-haspopup="dialog">
-                  Inspect in 360° <ArrowRight />
-                </button>
-              </div>
-            ) : (
-              <div key={view.label} className={css.words}>
-                <p className={css.caption}>{edition.name} &nbsp; / &nbsp; {view.label}</p>
-                <h2>{view.title}</h2>
-                <button className={css.explore} onClick={() => {
-                  setIndex(view.next);
-                  detail.current?.focus({ preventScroll: true });
-                }}>
-                  <ArrowRight /> {view.action}
-                </button>
-              </div>
-            )}
-          </>
-        )}
+    <div className={css.stage} data-studio="" ref={stage}>
+      <div className={css.view} role="group" aria-label={view.label} data-frame={index}>
+        {plates.map((plate,i)=>{
+          const selected = plateKey(plate) === plateKey(view);
+          const print: CSSProperties = royal ? {} : portraitStyle(edition,plate.back);
+          return <div key={plateKey(plate)} data-panel={plateKey(plate)} className={css.panel}
+            data-art={royal ? plate.label : "portrait"} aria-hidden={!selected}>
+            <div className={css.print} data-print="" style={{clipPath:print.clipPath}}>
+              <img src={plate.src} alt={selected ? view.alt : ""} draggable="false"
+                loading={i>1 && index>=i-1 ? "eager" : "lazy"}
+                style={{...print,clipPath:undefined}}
+                onError={e=>{
+                  const img=e.currentTarget;
+                  if (!royal && img.getAttribute("src") !== asset(edition.img)) img.src=asset(edition.img);
+                }}/>
+              <div className={css.light}/>
+            </div>
+          </div>;
+        })}
+        <div className={css.words} data-full={view.full || undefined} aria-live="polite" aria-atomic="true">
+          <p className={css.caption}>{edition.name} &nbsp; / &nbsp; {view.label}</p>
+          <h2>{view.title ?? edition.name}</h2>
+          {view.full && <div className={css.actions}>
+            <button onClick={e=>onInspect(e.currentTarget)} aria-haspopup="dialog">
+              {inspectLabel(edition)} <ArrowRight/>
+            </button>
+            <a href="#hospitality" onClick={e=>shortcut(e,"hospitality")}>Ask about gifting</a>
+          </div>}
+          {view.dial && <p className={css.instruction}>Move the light across the lotus.</p>}
+        </div>
+        {view.dial && <LightStudy/>}
       </div>
-      <div className={css.tools} role="group" aria-label={edition.name + " details"}>
-        <a href="#editions"><ArrowLeft /> Editions</a>
-        {views.map(({label}, i) => (
-          <button key={label} aria-pressed={index === i} onClick={() => setIndex(i)}
-            onKeyDown={event => navigate(event, i)}>{label}</button>
-        ))}
-        <a href="#home">At home <ArrowRight /></a>
+      <div className={css.hint}>
+        <span>{String(index+1).padStart(2,"0")} / {String(views.length).padStart(2,"0")}</span>
+        {view.full ? next ? "Next · "+next.name : "Scroll to At home" : "Scroll to discover"}
       </div>
-      {"full" in view && <a className={css.gifting} href="#hospitality">Ask about gifting</a>}
-    </>
+      <div className={css.tools}>
+        <a href={"#"+editionAnchor(productIndex)} onClick={e=>{
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          visitEdition(productIndex,true);
+        }}><ArrowLeft/> Editions</a>
+        <div className={css.rail} data-rail="" role="group" aria-label={edition.name+" details"}>
+          {views.map(({label},i)=><button key={label} aria-pressed={index===i}
+            onClick={()=>visit(i)} onKeyDown={e=>navigate(e,i)}>{label}</button>)}
+        </div>
+        <a href="#home" onClick={e=>shortcut(e,"home")}>At home <ArrowRight/></a>
+      </div>
+    </div>
   );
 }

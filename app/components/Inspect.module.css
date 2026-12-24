@@ -14,6 +14,43 @@
 .dialog::backdrop {
   background: #080408f2;
 }
+.photoPanel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 48%, #68291c, #210b11 68%);
+}
+.photoBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: min(1.5vh, 16px) 4%;
+}
+.photoBar h2 {
+  margin-right: auto;
+  font: 400 clamp(21px, 4vw, 34px)/1.25 CG, Georgia, serif;
+}
+.photoBar small {
+  font: 400 .65em DM, sans-serif;
+  color: var(--gold);
+}
+.photoBar button { min-width: 44px; justify-content: center; }
+.photoBar button:disabled { opacity: .4; cursor: default; }
+.photoFrame {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #ac7955 transparent;
+}
+.photoFrame img {
+  margin: auto;
+  flex: none;
+  width: auto;
+  max-width: none;
+}
+.photoFrame:focus-visible { outline-offset: -3px; }
 .dialog[open],
 .dialog[open]::backdrop {
   animation: appear 0.32s ease-out both;

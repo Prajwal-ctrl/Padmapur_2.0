@@ -110,7 +110,7 @@ header[data-scene=legend] {
   color: #60402e;
 }
 .folio { display: none; }
-:where(#film,#craft,#story)>.reel { height: 100%; }
+:where(#film,[data-chapter="craft"],#story)>.reel { height: 100%; }
 @media(max-aspect-ratio: 3/2) and (min-aspect-ratio: 6/5) {
   .tale img { object-position: 58% center; }
 
@@ -208,7 +208,7 @@ header[data-scene=legend] {
   background: transparent;
   pointer-events: none;
 }
-.journey[data-motion] :is(#top,#editions,#home) {
+.journey[data-motion] :is(#top,#home) {
   height: 100svh;
 }
 .journey[data-motion] #legend {
@@ -369,7 +369,7 @@ header[data-scene=legend] {
 }
 [data-leaving] .paper-stage::after,
 [data-leaving] .collection::after, [data-leaving] .memory::after,
-#craft [data-leaving] > div::after, [data-arriving] .gifts::after {
+[data-chapter="craft"] [data-leaving] > div::after, [data-arriving] .gifts::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -395,57 +395,41 @@ header[data-scene=legend] {
   background: radial-gradient(ellipse 32% 28% at 50% 77%,#fff3cdab,#fbae4877 48%,#41152366),
     linear-gradient(112deg,transparent 40%,#ffe9b399 53%,transparent 60%);
 }
-#editions[data-edition="0"] .collection {
+[data-chapter="editions"][data-edition="0"] .collection {
   --magnify: .032;
   --focus: 54%;
 }
-#editions[data-edition="0"] [data-leaving] .collection::after {
+[data-chapter="editions"][data-edition="0"] [data-leaving] .collection::after {
   background: radial-gradient(ellipse 28% 44% at 50% 54%,#fff7d7d9,#e7c6956b 52%,#53220f77);
 }
-#editions[data-edition="2"] .collection {
+[data-chapter="editions"][data-edition="2"] .collection {
   --magnify: .016;
   --focus: 64%;
 }
-#editions[data-edition="2"] [data-leaving] .collection::after {
+[data-chapter="editions"][data-edition="2"] [data-leaving] .collection::after {
   background: linear-gradient(101deg,#130c2666 18%,transparent 43%,#ffebbcbd 53%,transparent 57%,#2e07194d 82%);
 }
-#craft [data-arriving] > div, [data-arriving] .memory, [data-arriving] .gifts {
-  opacity: clamp(0,var(--in) / .34,1);
+/* A moving edge carries the selected print into the studio, then the shelf.
+   Each side of the edge is opaque, including when scrolling backwards. */
+[data-chapter="craft"] [data-arriving] > div, [data-arriving] .memory {
+  mask-image: linear-gradient(105deg,black calc(var(--in)*112% - 12%),transparent calc(var(--in)*112%));
 }
-#craft [data-arriving] [data-frame], [data-arriving] .memory .set, [data-arriving] .gifts figure {
-  opacity: clamp(0,(var(--in) - .34) / .37,1);
+[data-chapter="craft"] [data-arriving] [data-panel] {
+  scale: calc(.89 + var(--in)*.11);
+  transform-origin: 68% 46%;
 }
-#craft [data-arriving] > div::before, [data-arriving] .memory::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: clamp(0,(1 - var(--in)) * 2.5,1);
-}
-#craft [data-arriving] > div::before {
-  background: radial-gradient(ellipse at 58% 64%,#844727,#47151a 44%,#100305 82%);
-}
-#craft [data-arriving] [data-frame] > img {
-  scale: calc(.965 + .035 * var(--in));
-  transform-origin: 54% 68%;
-}
-#craft[data-edition="Modern"] [data-arriving] [data-frame] > img { scale: none; }
-#craft[data-edition="Heritage"] [data-arriving] > div::before {
-  background: radial-gradient(ellipse at 62% 51%,#cc945d,#6f331a 44%,#1d0507 82%);
-}
-#craft[data-edition="Modern"] [data-arriving] > div::before {
-  background: linear-gradient(104deg,#14091a,#703031 50%,#c38447 59%,#2e1015 76%);
-}
-[data-motion] #craft .reel > div > :not([data-frame]),
-[data-motion] #craft [data-frame] > div:not(:has(img)) { opacity: var(--copy); }
+[data-motion] [data-chapter="craft"] .reel > div > :not([data-frame]),
+[data-motion] [data-chapter="craft"] [data-frame] > [aria-live] { opacity: min(var(--copy),calc(1 - .32 * var(--turn) * var(--turn))); }
+.journey[data-motion] [data-chapter="craft"] .reel:not([data-readable]) :is(button,a,[role=slider]),
+.journey[data-motion] [data-chapter="craft"] .reel:not([data-live]) * { pointer-events:none; }
+[data-arriving] .gifts { opacity:clamp(0,var(--in) / .34,1); }
+[data-arriving] .gifts figure { opacity:clamp(0,(var(--in) - .34) / .37,1); }
 
 /* The same warmth reaches the shelf from the right, then recedes into satin. */
-#craft [data-leaving] > div::after {
+[data-chapter="craft"] [data-leaving] > div::after {
   background: linear-gradient(119deg,#47241544 16%,#efab5c80 53%,#ffe3abbd 62%,#cb75334d 88%);
 }
-[data-arriving] .memory::before {
-  background: linear-gradient(118deg,#883b1a,#f7d8ad 44%,#ffe3b9 72%,#8b481b);
-}
+
 [data-motion] .memory .set {
   scale: calc(1.024 - .024 * var(--in));
 }

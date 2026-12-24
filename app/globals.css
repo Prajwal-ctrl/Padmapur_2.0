@@ -558,12 +558,6 @@ html:has(.contents[open]) {
   height: 5%;
   background: radial-gradient(ellipse,#421e0f8c,transparent 70%);
 }
-.closing {
-  position: absolute;
-  top: 24%;
-  left: calc(var(--binding) + 3.7vw);
-  width: 28%;
-}
 .collection-actions {
   background: linear-gradient(transparent,#fae8cee0 55%);
   padding-top: 3.8svh;
@@ -574,9 +568,6 @@ html:has(.contents[open]) {
 }
 .collection-actions svg {
   color: var(--red);
-}
-.prev,.next {
-  display: none;
 }
 .memory {
   background: #dbb99b;
@@ -616,6 +607,7 @@ html:has(.contents[open]) {
   top: 2.4%;
 }
 .closing {
+  position: absolute;
   left: var(--edge);
   width: 42%;
   top: 50%;
@@ -829,19 +821,6 @@ footer a {
   }
   .collection-actions a:first-child {
     display: none;
-  }
-  .prev,.next {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    top: 46%;
-    width: 44px;
-  }
-  .prev {
-    left: calc(2vw + var(--binding));
-  }
-  .next {
-    right: 2vw;
   }
   .memory {
     min-height: 670px;

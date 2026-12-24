@@ -11,7 +11,8 @@ import {
   MoveHorizontal,
   Scan,
 } from "lucide-react";
-import { asset } from "../lib/cinema";
+import { asset, portraitStyle } from "../lib/media";
+import type { PhotoEdition } from "../lib/packaging";
 import type { Studio } from "./viewerStudio";
 import Lotus from "./Lotus";
 import styles from "./Inspect.module.css";
@@ -38,6 +39,7 @@ function lockPage(dialog: HTMLDialogElement, opener: HTMLElement | null) {
   }
   // Native modality makes the rest of the page inert. OrbitControls owns canvas gestures.
   function block(event: Event) {
+    if (event.target instanceof Element && event.target.closest("[data-photo-scroll]")) return;
     if (!(event.target instanceof HTMLCanvasElement) && event.cancelable)
       event.preventDefault();
   }
@@ -54,6 +56,57 @@ function lockPage(dialog: HTMLDialogElement, opener: HTMLElement | null) {
     window.scrollTo({ left, top, behavior: "instant" });
     root.style.scrollBehavior = scrollBehavior;
   };
+}
+
+type ViewerProps = { trigger: React.RefObject<HTMLButtonElement>; close: () => void };
+
+export function PhotoInspect({ item, trigger, close }: ViewerProps & { item: PhotoEdition }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  const [back, setBack] = useState(false);
+  useLayoutEffect(() => lockPage(dialog.current!, trigger.current), [trigger]);
+  useLayoutEffect(() => {
+    const box = frame.current!;
+    box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
+    box.scrollTop = (box.scrollHeight - box.clientHeight) / 2;
+  }, [zoom, back]);
+
+  function change(amount: number) {
+    setZoom(z => Math.max(1, Math.min(3, z + amount)));
+  }
+
+  return (
+    <dialog className={styles.dialog} ref={dialog} aria-label={"Inspect " + item.name}
+      onCancel={e => { e.preventDefault(); close(); }}
+      onKeyDown={e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === "+" || e.key === "=") change(.5);
+        else if (e.key === "-") change(-.5);
+        else if (e.key === "0") setZoom(1);
+        else return;
+        e.preventDefault();
+      }}>
+      <div className={styles.photoPanel}>
+        <div className={styles.photoBar}>
+          <h2>{item.name} <small>· {item.size}</small></h2>
+          <button aria-label="Close viewer" onClick={close}><X/></button>
+        </div>
+        <div className={styles.photoFrame} ref={frame} data-photo-scroll="" tabIndex={0}
+          aria-label="Design detail. Use plus or minus to zoom and scroll to explore.">
+          <img src={asset(item.img)} alt={item.name + (back ? " back" : " front")}
+            draggable="false" style={{...portraitStyle(item,back),
+              height:`min(${zoom * 100}cqh, ${zoom * (item.id === "Pouch" ? 150 : 185)}cqw)`}}/>
+        </div>
+        <div className={styles.photoBar}>
+          {item.id === "Pouch" && <button onClick={() => setBack(!back)}>{back ? "Show front" : "Show back"}</button>}
+          <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => change(-.5)}><Minus/></button>
+          <button aria-label="Reset zoom" onClick={() => setZoom(1)}>{zoom * 100}%</button>
+          <button aria-label="Zoom in" disabled={zoom === 3} onClick={() => change(.5)}><Plus/></button>
+        </div>
+      </div>
+    </dialog>
+  );
 }
 
 export default function Inspect({

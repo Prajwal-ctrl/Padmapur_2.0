@@ -1,4 +1,21 @@
+import { editions } from "./media";
+import type { StudioPaint } from "./studioTrack";
 export { asset } from "./media";
+
+export function editionAnchor(index: number, chapter: "editions" | "craft" = "editions") {
+  return index === 0 ? chapter : chapter + "-" + editions[index].id.toLowerCase();
+}
+
+// A thumbnail is a shortcut across whole chapters. Land on the print
+// directly so distant shortcuts never flash through intervening studies.
+export function visitEdition(index: number, focus = false) {
+  const track = document.getElementById(editionAnchor(index))!;
+  track.scrollIntoView({behavior:"instant"});
+  if (focus) {
+    track.inert = false;
+    track.querySelector<HTMLButtonElement>(".select button[aria-pressed=true]")?.focus({preventScroll:true});
+  }
+}
 
 function progress(t: number, start: number, end: number) {
   const p = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -7,7 +24,7 @@ function progress(t: number, start: number, end: number) {
 
 // A native scroll track per chapter. The stills overlap for one screen
 // either side of the anchor, without moving the anchors or cloning controls.
-export function cinema() {
+export function cinema(onEdition: (index: number) => void, studios: Map<string, StudioPaint>) {
   const header = document.querySelector("header")!;
   const main = document.querySelector<HTMLElement>("main.journey")!;
   const scenes = Array.from(main.querySelectorAll<HTMLElement>(":scope > section, #film"));
@@ -16,6 +33,12 @@ export function cinema() {
   const plates = Array.from(tale.querySelectorAll("article"));
   const choices = Array.from(tale.querySelectorAll("button"));
   const book = scenes.findIndex(el => el.id === "legend");
+  const products = scenes.map(scene => ({
+    chapter: scene.dataset.chapter,
+    index: Number(scene.dataset.product),
+    gallery: scene.querySelector<HTMLElement>(".selection"),
+  }));
+  let lastProduct = -1;
   const media = matchMedia("(prefers-reduced-motion:no-preference) and (min-height:540px)");
   let raf = 0;
   let lastPage = -1;
@@ -75,11 +98,30 @@ export function cinema() {
     };
     const live = rects.findIndex(rect => rect.bottom > cut);
     const scene = scenes[live];
-    const name = scene?.id || "footer";
+    const name = scene?.dataset.chapter || scene?.id || "footer";
     if (header.dataset.scene !== name) {
       header.dataset.scene = name;
       header.dataset.tone = scene?.dataset.tone || (name === "film" || !scene ? "dark" : "light");
     }
+    // Each overview and its own studio occupy consecutive native sections.
+    // Only nearby studios need layout reads or camera updates.
+    const visible = products[live];
+    if (visible?.chapter && lastProduct !== visible.index) {
+      lastProduct = visible.index;
+      onEdition(lastProduct);
+    }
+    products.forEach(({chapter,index,gallery},i)=>{
+      if (!chapter) return;
+      const rect = rects[i];
+      const hidden = animated && live !== i;
+      if (scenes[i].inert !== hidden) scenes[i].inert = hidden;
+      if (rect.top > height * 1.4 || rect.bottom < -height * .4) return;
+      if (chapter === "craft") studios.get(scenes[i].id)?.(rect,animated);
+      if (gallery) {
+        const fraction = Math.max(0,Math.min(1,-rect.top/Math.max(1,rect.height-height)));
+        gallery.style.setProperty("--distance", (index + fraction) * 100 / editions.length + "%");
+      }
+    });
     if (!animated) return;
 
     const entry = rects.map(({top}, i) => {
@@ -93,6 +135,10 @@ export function cinema() {
     reels.forEach((reel, i) => {
       const opening = entry[i], closing = entry[i+1] || 0;
       const active = i === live || (!scene && i === reels.length - 1);
+      // The text and controls fade before the whole plate leaves the screen.
+      if (products[i].chapter) {
+        reel.toggleAttribute("data-readable", active && opening > (products[i].chapter === "craft" ? .66 : .8) && closing < .32);
+      }
       if (reel.hasAttribute("data-live") !== active) reel.toggleAttribute("data-live", active);
       if (previous[i] === opening && previous[i+1] === entry[i+1]) return;
       reel.style.setProperty("--in", String(opening));
@@ -115,8 +161,11 @@ export function cinema() {
     if (!media.matches || !(target instanceof HTMLElement) || !target.matches(":focus-visible")) return;
     const reel = target.closest<HTMLElement>(".reel");
     if (!reel) return;
+    if (reel.parentElement?.dataset.chapter) paint();
     if (!reel.hasAttribute("data-live") || reel.hasAttribute("data-arriving") || reel.hasAttribute("data-leaving")) {
-      reel.parentElement!.scrollIntoView({behavior:"instant"});
+      const track = reel.parentElement!;
+      const end = track.dataset.chapter && track.getBoundingClientRect().top < 0;
+      track.scrollIntoView({block:end ? "end" : "start",behavior:"instant"});
       paint();
     }
   }

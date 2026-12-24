@@ -24,7 +24,7 @@ SUBJECTS = ["Personal gifting enquiry", "Hospitality enquiry", "Corporate or bul
 
 def visit(page, section):
     page.locator("#" + section).evaluate("el=>el.scrollIntoView({behavior:'instant'})")
-    expect(page.locator("header")).to_have_attribute("data-scene", section)
+    expect(page.locator("header")).to_have_attribute("data-scene", section.split("-")[0])
 
 
 def press(page, target):
@@ -116,7 +116,7 @@ def inspect_and_return(page, section, code, name):
 
 
 def viewer(page, cdp, directory, code, name, requests):
-    trigger = page.locator("#craft button[aria-haspopup]")
+    trigger = page.locator("[data-chapter=craft]:not([inert]) button[aria-haspopup]")
     before = page.evaluate("scrollY")
     count = len(requests)
     press(page, trigger)
@@ -162,52 +162,60 @@ def journey(page, cdp, code, requests):
     directory.mkdir(exist_ok=True, parents=True)
     name, image_id, description, labels = EDITIONS[code]
     still = f"/film/{image_id}.webp"
-    selected = page.locator(".select button[aria-pressed=true]")
+    suffix = "" if code == "Heritage" else "-" + code.lower()
+    overview, studio = "editions" + suffix, "craft" + suffix
+    selected = page.locator("[data-chapter=editions]:not([inert]) .select button[aria-pressed=true]")
     visit(page, "editions")
-    start = page.evaluate("scrollY")
-    press(page, page.locator(".select").get_by_role("button", name=name, exact=True))
+    press(page, page.locator("#editions .select").get_by_role("button", name=name, exact=True))
     expect(selected).to_have_text(name)
-    expect(page.locator("#editions h2")).to_have_text(name)
-    expect(page.locator("#editions .description")).to_contain_text(description)
-    check_enquiry(page.locator("#editions a[href^=mailto]"), name + " edition enquiry")
-    verify_plate(page, "editions", code, still)
+    expect(page.locator(f"#{overview} h2")).to_have_text(name)
+    expect(page.locator(f"#{overview} .description")).to_contain_text(description)
+    check_enquiry(page.locator(f"#{overview} a[href^=mailto]"), name + " edition enquiry")
+    verify_plate(page, overview, code, still)
     snapshot(page, directory, "collection")
-    assert page.evaluate("scrollY") == start
-    inspect_and_return(page, "editions", code, name)
-
-    visit(page, "craft")
-    expect(page.locator("#craft")).to_have_attribute("data-edition", code)
-    buttons = page.locator("#craft button[aria-pressed]")
+    inspect_and_return(page, overview, code, name)
+    visit(page, studio)
+    expect(page.locator("header")).to_have_attribute("data-scene","craft")
+    expect(page.locator(f"#{studio}")).to_have_attribute("data-edition", code)
+    buttons = page.locator(f"#{studio} button[aria-pressed]")
     expect(buttons).to_have_text(labels + ["Full bottle"])
-    frame = page.locator("#craft [data-frame]")
+    frame = page.locator(f"#{studio} [data-frame]")
     expect(frame).to_have_attribute("data-frame", "0")
-    # Capture every scroll event, including transient movements restored on close.
+    def at_detail(index):
+        page.wait_for_function("""p=>{
+            const r=document.querySelector('[data-chapter=craft]:not([inert])').getBoundingClientRect();
+            return Math.abs(r.top+(r.height-innerHeight)*p)<1;
+        }""", arg=index)
+    at_detail(0)
+    rests = [.09, .35, .60, .90]
+    paths = ROYAL_ART if code == "Royal" else [f"/atelier/{code.lower()}.webp"] * 4
+    for index, label in enumerate(("detail-1", "detail-2", "detail-3", "full")):
+        if index:
+            press(page, buttons.nth(index))
+            at_detail(rests[index])
+        expect(frame).to_have_attribute("data-frame", str(index))
+        expect(buttons.nth(index)).to_have_attribute("aria-pressed", "true")
+        artwork(page, "#craft [data-frame] [aria-hidden=false] img", paths[index])
+        snapshot(page, directory, label)
+    expect(page.locator(f"#{studio} h2")).to_have_text(name)
+    # Only the inspection modal should keep the scroll position fixed.
     page.evaluate("""() => {
         window.positions = [scrollY];
         window.traceY = () => window.positions.push(scrollY);
         addEventListener('scroll', window.traceY);
     }""")
-    paths = ROYAL_ART if code == "Royal" else [f"/atelier/{code.lower()}.webp"] * 4
-    for index, label in enumerate(("detail-1", "detail-2", "detail-3", "full")):
-        if index:
-            press(page, buttons.nth(index))
-        expect(frame).to_have_attribute("data-frame", str(index))
-        expect(buttons.nth(index)).to_have_attribute("aria-pressed", "true")
-        artwork(page, "#craft [data-frame] img", paths[index])
-        snapshot(page, directory, label)
-    expect(page.locator("#craft h2")).to_have_text(name)
     positions = viewer(page, cdp, directory, code, name, requests)
-    expect(selected).to_have_text(name)
+    expect(page.locator(f"#{studio}")).to_have_attribute("data-edition",code)
     expect(frame).to_have_attribute("data-frame", "3")
-    for index in (2, 1, 0, 3):
-        press(page, buttons.nth(index))
-        expect(frame).to_have_attribute("data-frame", str(index))
-    page.wait_for_timeout(400)
     trace = page.evaluate("""() => {
         removeEventListener('scroll', window.traceY);
         return [...window.positions, scrollY];
     }""")
     assert max(trace) == min(trace), trace
+    for index in (2, 1, 0, 3):
+        press(page, buttons.nth(index))
+        at_detail(rests[index])
+        expect(frame).to_have_attribute("data-frame", str(index))
 
     visit(page, "home")
     expect(page.locator("#home .eyebrow")).to_have_text(name)
@@ -228,12 +236,17 @@ def journey(page, cdp, code, requests):
         snapshot(page, directory, "enquiry")
     for i, topic in enumerate(SUBJECTS):
         check_enquiry(links.nth(i), topic + " — " + name)
-    for section in ("home", "craft", "editions"):
+    for section in ("home", studio):
         start = page.evaluate("scrollY")
         visit(page, section)
         assert page.evaluate("scrollY") < start
-        expect(selected).to_have_text(name)
-        expect(page.locator("#craft h2")).to_have_text(name)
+        expect(page.locator(f"#{studio}")).to_have_attribute("data-edition",code)
+        if section == studio:
+            expect(frame).to_have_attribute("data-frame", "0")
+        else:
+            expect(page.locator(f"#{studio} h2")).to_have_text(name)
+    press(page, page.locator(f"#{studio} a[href='#{overview}']"))
+    expect(selected).to_have_text(name)
     return dict(width=width, height=height, edition=name, glb=requests[-1], viewerEntries=3,
                 viewerY=positions, maxScrollDelta=max(trace)-min(trace), enquiries=4)
 
@@ -242,24 +255,25 @@ def keyboard_and_touch(page, cdp):
     page.emulate_media(reduced_motion="reduce")
     page.wait_for_function("document.querySelector('#film').dataset.manual==='true'")
     visit(page, "editions")
-    selected = page.locator(".select button[aria-pressed=true]")
-    selected.focus()
-    for name in ("Heritage", "Royal Heritage", "Modern Heirloom", "Heritage"):
+    selected = page.locator(".select button:focus")
+    page.locator("#editions .select button").last.click()
+    page.locator("#editions-pouch .select button[aria-pressed=true]").focus()
+    for name in ("Heritage", "Royal Heritage", "Modern Heirloom", "Silver Can",
+                 "River Green", "Lotus Gold", "Lotus Pouch", "Heritage"):
         page.keyboard.press("ArrowRight")
         expect(selected).to_have_text(name)
         expect(selected).to_be_focused()
     if cdp:
         touch_drag(cdp, page.viewport_size["width"] / 2, page.viewport_size["height"] / 2, -100, 0)
-        expect(selected).to_have_text("Royal Heritage")
+        page.wait_for_function("Math.abs(document.querySelector('#editions-royal').getBoundingClientRect().top)<1")
     visit(page, "craft")
     controls = page.locator("#craft button[aria-pressed]")
-    start = page.evaluate("scrollY")
     controls.first.focus()
     for key, dest in (("End", 3), ("Home", 0), ("ArrowRight", 1), ("ArrowLeft", 0)):
         page.keyboard.press(key)
         expect(controls.nth(dest)).to_be_focused()
         expect(controls.nth(dest)).to_have_attribute("aria-pressed", "true")
-        assert page.evaluate("scrollY") == start
+        expect(page.locator("#craft [data-frame]")).to_have_attribute("data-frame", str(dest))
 
 
 def verify(browser, width, height):

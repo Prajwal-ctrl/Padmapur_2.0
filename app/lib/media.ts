@@ -1,4 +1,5 @@
-// Replace plates here. Silhouettes use normalized coordinates of the approved 4:5 art.
+import { packaging, pouchBack } from "./packaging";
+
 export const asset = (file: string) => "/film/" + file;
 export const plates = {
   hero: "dusk.webp",
@@ -11,6 +12,7 @@ export const plates = {
 export const editions = [
   {
     name: "Heritage",
+    size: "500 ml",
     id: "Heritage",
     img: "642.webp",
     model: "Heritage.glb",
@@ -24,6 +26,7 @@ export const editions = [
   },
   {
     name: "Royal Heritage",
+    size: "500 ml",
     id: "Royal",
     img: "0a6.webp",
     model: "Royal.glb",
@@ -37,6 +40,7 @@ export const editions = [
   },
   {
     name: "Modern Heirloom",
+    size: "500 ml",
     id: "Modern",
     img: "951.webp",
     model: "Modern.glb",
@@ -48,8 +52,20 @@ export const editions = [
       "M.406 .07 Q.406 .057 .5 .057 Q.59 .057 .59 .07 L.59 .145 .584 .151 .584 .184 Q.584 .196 .608 .207 Q.657 .224 .66 .277 L.66 .89 Q.657 .92 .5 .919 Q.34 .919 .34 .89 L.34 .28 Q.34 .225 .39 .207 Q.415 .196 .415 .184 L.415 .15 .406 .145Z",
     copy: "A single golden skyline circles clear glass. Hold it to the light and the river appears between the lines.",
   },
+  ...packaging,
 ] as const;
 export type Edition = (typeof editions)[number];
+
+export function portraitStyle(edition: Edition, back = false) {
+  const clipPath = "url(#cut" + edition.id + (back ? "Back" : "") + ")";
+  if (edition.model !== null) return { clipPath };
+  const frame = back ? pouchBack : edition;
+  return { clipPath, aspectRatio: String(frame.ratio), objectFit: "cover" as const, objectPosition: frame.position + " center" };
+}
+
+export function inspectLabel(edition: Edition) {
+  return edition.model ? "Inspect in 360°" : edition.id === "Pouch" ? "View both sides" : "View details";
+}
 
 export const gift = "gift-concept.webp";
 export const details = [

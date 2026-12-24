@@ -1,20 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type TouchEvent, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type TouchEvent, type CSSProperties } from "react";
 import {
-  ArrowDown, ArrowUp, ArrowUpRight, ArrowRight, ChevronLeft,
-  ChevronRight, Menu, X, Map, Rotate3d, AudioLines, Pause, Play,
+  ArrowDown, ArrowUp, ArrowUpRight, ArrowRight, Menu, X, Map as MapIcon, Rotate3d, ZoomIn, AudioLines, Pause, Play,
 } from "lucide-react";
 import Lotus from "./components/Lotus";
-import Inspect from "./components/Inspect";
+import Inspect, { PhotoInspect } from "./components/Inspect";
 import LotusLegend from "./components/LotusLegend";
 import OpeningFilm from "./components/cinematic/OpeningFilm";
 import PaperRiver, { Binding } from "./components/PaperRiver";
 import AtelierStudio from "./components/AtelierStudio";
-import { asset, editions, gift, type Edition } from "./lib/media";
-import { cinema } from "./lib/cinema";
+import { asset, editions, gift, inspectLabel, portraitStyle, type Edition } from "./lib/media";
+import { pouchBack } from "./lib/packaging";
+import { cinema, editionAnchor, visitEdition } from "./lib/cinema";
+import type { StudioPaint } from "./lib/studioTrack";
 
-const editionKey = "padmapur.edition";
 const address = "namaste@padmapur.in";
 const chapters = [
   ["#top", "Aai and I"], ["#film", "The sacred drop"],
@@ -93,43 +93,107 @@ function ProductPlate({edition, shelf = false}: {edition: Edition; shelf?: boole
   const royal = edition.id === "Royal";
   const backdrop = shelf ? (royal ? "home" : "shelf-blank") : (royal ? "fold" : "fold-blank");
   return (
-    <div key={backdrop} className="set" style={{"--backdrop": "url(/atelier/"+backdrop+".webp)"} as CSSProperties} role="img" aria-label={edition.name + (shelf
+    <div className="set" style={{"--backdrop": "url(/atelier/"+backdrop+".webp)"} as CSSProperties} role="img" aria-label={edition.name + (shelf
         ? " on a teak shelf beside the framed memory of the river"
         : " surrounded by a folded drawing of the Nashik ghats")}>
       <img className="background" loading="lazy" src={"/atelier/"+backdrop+".webp"} alt="" draggable="false" />
-      {!royal && <div key={edition.id} className="cutout">
-        <img src={asset(edition.img)} alt="" style={{clipPath:"url(#cut"+edition.id+")"}} draggable="false" />
+      {!royal && <div className="cutout" data-design={edition.id}>
+        <img src={asset(edition.img)} alt="" style={portraitStyle(edition)} draggable="false" />
       </div>}
+      {!shelf && <div className="reflection" />}
     </div>
   );
 }
 
-export default function Page() {
-  const [index, setIndex] = useState(1);
-  const active = editions[index];
-  const [inspecting, setInspecting] = useState(false);
-  const trigger = useRef<HTMLButtonElement | null>(null);
+function Overview({preview,index,onInspect}: {
+  preview: Edition; index: number; onInspect: (button: HTMLButtonElement, edition: Edition)=>void;
+}) {
   const start = useRef<[number, number] | null>(null);
+  const previous = (index + editions.length - 1) % editions.length;
+  const next = (index + 1) % editions.length;
+  function swipe(e: TouchEvent) {
+    if (!start.current) return;
+    const t = e.changedTouches[0], x = t.clientX - start.current[0], y = t.clientY - start.current[1];
+    start.current = null;
+    if (Math.abs(x) > 44 && Math.abs(x) > 1.6 * Math.abs(y))
+      visitEdition(x > 0 ? previous : next);
+  }
+
+  return (
+    <section id={editionAnchor(index)} data-chapter="editions" data-product={index} data-edition={index} data-design={preview.id}
+      aria-label={"The Nashik collection · "+preview.name}
+      onKeyDown={e => {
+        const gallery = (e.target as HTMLElement).closest(".select");
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" &&
+            !(gallery && (e.key === "Home" || e.key === "End"))) return;
+        e.preventDefault();
+        const target = e.key === "Home" ? 0 : e.key === "End" ? editions.length - 1 :
+          e.key === "ArrowLeft" ? previous : next;
+        visitEdition(target,true);
+      }}>
+      <div className="reel">
+        <div className="collection screen paper">
+          <div className="product" onTouchStart={e => {
+            const t=e.touches[0];
+            start.current = e.touches.length === 1 ? [t.clientX,t.clientY] : null;
+          }} onTouchCancel={()=>{start.current=null;}} onTouchEnd={swipe}>
+            <ProductPlate edition={preview}/>
+          </div>
+          <Binding/>
+          <div className="edition-title" aria-live="polite" aria-atomic="true">
+            <p className="eyebrow">The Nashik collection · {preview.size}</p>
+            <h2>{preview.name}</h2>
+            <p className="description">{preview.copy}</p>
+            <p className="margin-note">
+              <span lang="mr">{preview.note}</span>
+              <span>{preview.translation}</span>
+            </p>
+          </div>
+          <div className="annotation">
+            <svg viewBox="0 0 180 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path pathLength="1" vectorEffect="non-scaling-stroke"
+                d="M1 99 C60 95 66 83 85 51 S125 2 179 3" />
+            </svg>
+            <span><small>{preview.size} · </small>{preview.detail}</span>
+          </div>
+          <div className="selection" style={{"--marker":(index+.5)*100/editions.length+"%"} as CSSProperties}>
+            <div className="select" role="group" aria-label="Choose an edition">
+              {editions.map((e,i)=><button key={e.id} aria-pressed={index===i}
+                title={e.name} data-design={e.id} tabIndex={index===i ? 0 : -1} onClick={event=>visitEdition(i,event.detail===0)}>
+                <span className="miniature" aria-hidden="true">
+                  <img src={asset(e.img)} alt="" loading="lazy" draggable="false"
+                    style={portraitStyle(e)} />
+                </span>
+                <span>{e.name}</span>
+              </button>)}
+            </div>
+            <div className="reading-line" aria-hidden="true" />
+            <div className="edition-caption">
+              <span className="number">{String(index+1).padStart(2,"0")} / {String(editions.length).padStart(2,"0")}</span>
+              <span>{preview.name}</span>
+            </div>
+          </div>
+          <div className="collection-actions">
+            <a href="#story"><MapIcon/>Return to the drawing</a>
+            <button className="line" aria-haspopup="dialog" onClick={e=>onInspect(e.currentTarget,preview)}>{inspectLabel(preview)} {preview.model ? <Rotate3d/> : <ZoomIn/>}</button>
+            <a href={mail(preview.name+" edition enquiry")}>Enquire <ArrowUpRight/></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Page() {
+  const [index, setIndex] = useState(editions.length-1);
+  const active = editions[index];
+  const [inspecting, setInspecting] = useState<Edition | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const sound = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [soundError, setSoundError] = useState(false);
-  // Restore the selection after a round trip through the separate full-film route.
-  useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(editionKey);
-      const match = editions.findIndex(edition => edition.id === saved);
-      if (match >= 0) setIndex(match);
-    } catch { /* Private browsing can disable storage. */ }
-  }, []);
-
-  function choose(next: number) {
-    setIndex(next);
-    try {
-      sessionStorage.setItem(editionKey, editions[next].id);
-    } catch { /* In-page selection stays available without storage. */ }
-  }
-
-  useEffect(cinema, []);
+  const studios = useRef(new Map<string,StudioPaint>());
+  useEffect(() => cinema(setIndex,studios.current), []);
 
   // Warm only the stills used when changing editions, well after the opening film.
   useEffect(() => {
@@ -139,7 +203,7 @@ export default function Page() {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       for (const src of ["/atelier/fold-blank.webp", "/atelier/fold.webp",
-                         ...editions.map(edition => asset(edition.img))]) {
+                         ...editions.slice(0,2).map(edition => asset(edition.img))]) {
         const image = new Image();
         image.src = src;
         void image.decode().catch(() => {});
@@ -149,9 +213,9 @@ export default function Page() {
     return () => observer.disconnect();
   }, []);
 
-  function open(button: HTMLButtonElement) {
+  function open(button: HTMLButtonElement, item = active) {
     trigger.current = button;
-    setInspecting(true);
+    setInspecting(item);
   }
   function inspectSelected(e: MouseEvent<HTMLButtonElement>) {open(e.currentTarget);}
   function toggleSound() {
@@ -162,25 +226,22 @@ export default function Page() {
       void clip.play().catch(() => setSoundError(true));
     } else clip.pause();
   }
-  function swipe(e: TouchEvent) {
-    if (!start.current) return;
-    const t = e.changedTouches[0], x = t.clientX - start.current[0], y = t.clientY - start.current[1];
-    start.current = null;
-    if (Math.abs(x) > 44 && Math.abs(x) > 1.6 * Math.abs(y))
-      choose((index + (x > 0 ? 2 : 1)) % 3);
-  }
-
   return (
     <>
       <a className="skip" href="#editions">Skip to collection</a>
       <Navigation />
       <main className="journey">
         <svg className="cuts" width="0" height="0" aria-hidden="true">
-          <defs>{editions.map(e => (
-            <clipPath key={e.id} id={"cut"+e.id} clipPathUnits="objectBoundingBox">
-              <path d={e.outline} />
+          <defs>
+            <clipPath id="cutPouchBack" clipPathUnits="objectBoundingBox">
+              <path d={pouchBack.outline} transform={pouchBack.transform} />
             </clipPath>
-          ))}</defs>
+            {editions.map(e => (
+              <clipPath key={e.id} id={"cut"+e.id} clipPathUnits="objectBoundingBox">
+                <path d={e.outline} transform={e.model === null ? e.transform : undefined} />
+              </clipPath>
+            ))}
+          </defs>
         </svg>
         <section id="top" aria-labelledby="opening-title">
           <div className="reel">
@@ -216,67 +277,20 @@ export default function Page() {
         <LotusLegend />
         <PaperRiver />
 
-        <section id="editions" data-edition={index}
-          aria-label="The Nashik collection"
-          onKeyDown={e => {
-            if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-            e.preventDefault();
-            const next = (index + (e.key === "ArrowLeft" ? 2 : 1)) % 3;
-            choose(next);
-            if ((e.target as HTMLElement).closest(".select"))
-              e.currentTarget.querySelectorAll<HTMLButtonElement>(".select button")[next]?.focus({preventScroll:true});
-          }}>
-          <div className="reel">
-            <div className="collection screen paper">
-              <div className="product" onTouchStart={e => {
-                const t=e.touches[0];
-                start.current = e.touches.length === 1 ? [t.clientX,t.clientY] : null;
-              }} onTouchCancel={()=>{start.current=null;}} onTouchEnd={swipe}>
-                <ProductPlate edition={active}/>
-              </div>
-              <Binding/>
-              <div className="edition-title" aria-live="polite" aria-atomic="true">
-                <p className="eyebrow">The Nashik collection</p>
-                <h2>{active.name}</h2>
-                <p className="description">{active.copy}</p>
-                <p className="margin-note" key={active.id}>
-                  <span lang="mr">{active.note}</span>
-                  <span>{active.translation}</span>
-                </p>
-              </div>
-              <div className="annotation" key={active.id}>
-                <svg viewBox="0 0 180 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                  <path pathLength="1" vectorEffect="non-scaling-stroke"
-                    d="M1 99 C60 95 66 83 85 51 S125 2 179 3" />
-                </svg>
-                <span>{active.detail}</span>
-              </div>
-              <div className="selection">
-                <div className="select" role="group" aria-label="Bottle edition">
-                  {editions.map((e,i)=><button key={e.id} aria-pressed={index===i}
-                    onClick={()=>choose(i)}>
-                    <span className="miniature" aria-hidden="true">
-                      <img src={asset(e.img)} alt="" loading="lazy" draggable="false"
-                        style={{clipPath:"url(#cut"+e.id+")"}} />
-                    </span>
-                    <span>{e.name}</span>
-                  </button>)}
-                </div>
-              </div>
-              <button className="prev" aria-label="Previous edition" onClick={()=>choose((index+2)%3)}><ChevronLeft/></button>
-              <button className="next" aria-label="Next edition" onClick={()=>choose((index+1)%3)}><ChevronRight/></button>
-              <div className="collection-actions">
-                <a href="#story"><Map/>Return to the drawing</a>
-                <button className="line" aria-haspopup="dialog" onClick={inspectSelected}>Inspect in 360° <Rotate3d/></button>
-                <a href={mail(active.name+" edition enquiry")}>Enquire <ArrowUpRight/></a>
-              </div>
-            </div>
-          </div>
-        </section>
+        {editions.map((edition,i)=>(
+          <Fragment key={edition.id}>
+            <Overview preview={edition} index={i} onInspect={open}/>
+            <AtelierStudio edition={edition} productIndex={i} studios={studios.current}
+              onInspect={button=>open(button,edition)} onContinue={destination=>{
+                setIndex(i);
+                const target = document.getElementById(destination)!;
+                target.scrollIntoView({behavior:"instant"});
+                target.focus({preventScroll:true});
+              }}/>
+          </Fragment>
+        ))}
 
-        <AtelierStudio edition={active} onInspect={open}/>
-
-        <section id="home" aria-label="The keepsake">
+        <section id="home" tabIndex={-1} aria-label="The keepsake">
           <div className="reel">
             <div className="memory screen">
               <ProductPlate edition={active} shelf />
@@ -284,7 +298,7 @@ export default function Page() {
                 <p className="eyebrow">{active.name}</p>
                 <h2>Some things we <br/>bring home.<span>Some things <br/>bring us back.</span></h2>
                 <div>
-                  <button className="line" aria-haspopup="dialog" onClick={inspectSelected}>Inspect in 360° <ArrowRight/></button>
+                  <button className="line" aria-haspopup="dialog" onClick={inspectSelected}>{inspectLabel(active)} <ArrowRight/></button>
                   <a href="#hospitality">Ask about gifting</a>
                 </div>
               </div>
@@ -292,14 +306,14 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="hospitality" data-tone="dark">
+        <section id="hospitality" tabIndex={-1} data-tone="dark">
           <div className="reel">
             <div className="gifts">
               <figure>
                 <div className="case">
                   <img loading="lazy" src={asset(gift)} alt="Concept for a burgundy Padmapur box with a blank message card"/>
-                  <div className="insert"><img key={active.id} loading="lazy" src={asset(active.img)}
-                    alt={active.name} style={{clipPath:"url(#cut"+active.id+")"}}/></div>
+                  <div className="insert" data-design={active.id}><img key={active.id} loading="lazy" src={asset(active.img)}
+                    alt={active.name} style={portraitStyle(active)}/></div>
                 </div>
                 <figcaption>Packaging concept · {active.name}</figcaption>
               </figure>
@@ -307,7 +321,8 @@ export default function Page() {
                 <p className="eyebrow">Gifting &nbsp; / &nbsp; {active.name}</p>
                 <h2>Give a little<br/>of Nashik.</h2>
                 <p>{active.copy}</p>
-                <p>Ask about the 250 ml keepsake, the 500 ml welcome bottle or a Sangrah presentation box. Sizes and finishes are confirmed by enquiry.</p>
+                <p>{active.model ? "Ask about the 250 ml keepsake, the 500 ml welcome bottle or a Sangrah presentation box."
+                  : `Ask about the ${active.size} ${active.name} and presentation options.`} Sizes and finishes are confirmed by enquiry.</p>
                 <div className="actions">
                   <a className="line" href={mail("Personal gifting enquiry — "+active.name)}>Personal gifting <ArrowUpRight/></a>
                   <a href={mail("Hospitality enquiry — "+active.name)}>Hospitality <ArrowUpRight/></a>
@@ -326,7 +341,9 @@ export default function Page() {
         <a href="/cinematic-preview">Full scroll film</a>
         <a href="#top">Back to top <ArrowUp/></a>
       </footer>
-      {inspecting && <Inspect item={active} trigger={trigger} close={()=>setInspecting(false)}/>}
+      {inspecting && (inspecting.model === null
+        ? <PhotoInspect item={inspecting} trigger={trigger} close={()=>setInspecting(null)}/>
+        : <Inspect item={inspecting} trigger={trigger} close={()=>setInspecting(null)}/> )}
     </>
   );
 }

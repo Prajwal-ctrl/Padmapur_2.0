@@ -6,7 +6,7 @@ import "./collection.css";
 export const metadata: Metadata = {
   title: "Padmapur Kumbha Jal — The Journey of a Sacred Drop",
   description:
-    "Padmapur Kumbha Jal — Explore the Heritage, Royal Heritage and Modern Heirloom keepsake designs for Nashik Simhastha 2027 and enquire about gifting.",
+    "Padmapur Kumbha Jal — Explore the Nashik Simhastha 2027 collection of bottles, a silver can and a lotus pouch, and enquire about gifting.",
 };
 
 export default function RootLayout({
