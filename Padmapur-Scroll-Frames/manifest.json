@@ -1,0 +1,49 @@
+{
+  "width": 1600,
+  "height": 900,
+  "fps": 24,
+  "durationSeconds": 18,
+  "frameCount": 432,
+  "firstFrame": 1,
+  "lastFrame": 432,
+  "filenamePattern": "frames/padmapur-%04d.webp",
+  "posterFrame": 351,
+  "chapters": [
+    {
+      "name": "Godavari",
+      "startSeconds": 0,
+      "firstFrame": 1,
+      "lastFrame": 72
+    },
+    {
+      "name": "Lotus",
+      "startSeconds": 3,
+      "firstFrame": 73,
+      "lastFrame": 144
+    },
+    {
+      "name": "Crystal",
+      "startSeconds": 6,
+      "firstFrame": 145,
+      "lastFrame": 216
+    },
+    {
+      "name": "Craft",
+      "startSeconds": 9,
+      "firstFrame": 217,
+      "lastFrame": 288
+    },
+    {
+      "name": "Royal Heritage",
+      "startSeconds": 12,
+      "firstFrame": 289,
+      "lastFrame": 360
+    },
+    {
+      "name": "Keepsake",
+      "startSeconds": 15,
+      "firstFrame": 361,
+      "lastFrame": 432
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./journey.css";
+import "./collection.css";
 
 export const metadata: Metadata = {
   title: "Padmapur Kumbha Jal — The Journey of a Sacred Drop",

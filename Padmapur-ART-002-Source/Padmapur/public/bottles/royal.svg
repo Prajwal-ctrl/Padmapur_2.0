@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 760" role="img" aria-labelledby="title desc">
+  <title id="title">Padmapur Kumbha Jal Royal edition</title><desc id="desc">Illustrated clear glass bottle with a maroon and antique gold cap, lotus seal, Nashik temple label and Godavari waves.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".68"/><stop offset=".2" stop-color="#f2dfb7" stop-opacity=".3"/><stop offset=".43" stop-color="#fff" stop-opacity=".63"/><stop offset=".76" stop-color="#bd9b62" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop stop-color="#77521d"/><stop offset=".3" stop-color="#e8cb83"/><stop offset=".53" stop-color="#fff0bb"/><stop offset=".78" stop-color="#b4883c"/><stop offset="1" stop-color="#735020"/></linearGradient>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff8e5"/><stop offset="1" stop-color="#e9d4a2"/></linearGradient>
+    <linearGradient id="river" x1="0" x2="1"><stop stop-color="#a6c7bf"/><stop offset=".52" stop-color="#498e95"/><stop offset="1" stop-color="#cad9c3"/></linearGradient>
+  </defs>
+  <ellipse cx="150" cy="737" rx="101" ry="13" fill="#432519" opacity=".19"/>
+  <path d="M109 48h82v94c0 32 14 53 35 72 31 29 47 51 47 100v386c0 39-19 58-58 58H85c-39 0-58-19-58-58V314c0-49 16-71 47-100 21-19 35-40 35-72V48Z" fill="url(#glass)" stroke="#967541" stroke-opacity=".7" stroke-width="2.5"/>
+  <path d="M38 337h224v355c0 25-13 38-41 38H79c-28 0-41-13-41-38V337Z" fill="#94b3ad" opacity=".14"/>
+  <path d="M42 356v316m216-316v316M61 370v265m178-265v265" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+  <path d="M112 99h76m-76 9h76m-76 9h76" stroke="#917446" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M126 89h48v106h-48z" fill="#9b7430"/><path d="m126 177 24 19 24-19" fill="#9b7430"/><path d="M150 112c-12 9-12 20 0 29 12-9 12-20 0-29Zm-2 31-13-8m17 8 13-8" fill="none" stroke="#f1d68b" stroke-width="2"/>
+  <path d="M60 388v-15l12-9v-17l15-11v-18l21-13 42-33 42 33 21 13v18l15 11v17l12 9v15l-8 9v179l-11 17v17l-18 12v16H87v-16l-18-12v-17l-11-17V397l-8-9Z" fill="url(#paper)" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M68 390v-13l12-9v-17l15-11v-16l22-13 33-26 33 26 22 13v16l15 11v17l12 9v13l-8 10v171l-10 16v16l-17 11v12H91v-12l-17-11v-16l-10-16V400l-8-10Z" fill="none" stroke="#9b7434" stroke-opacity=".68" stroke-width="1.3"/>
+  <path d="M150 277c-14 13-18 27 0 43 18-16 14-30 0-43Zm-4 38c-12-9-20-10-27-9 6 12 14 17 27 16m8-7c12-9 20-10 27-9-6 12-14 17-27 16" fill="none" stroke="#9d7533" stroke-width="2"/>
+  <text x="150" y="348" text-anchor="middle" fill="#76551f" font-family="serif" font-size="31" font-weight="bold">पद्मपुर</text>
+  <path d="M94 359h112" stroke="#b48a3f"/>
+  <text x="150" y="375" text-anchor="middle" fill="#76551f" font-family="serif" font-size="8" letter-spacing="3">P A D M A P U R</text>
+  <text x="150" y="401" text-anchor="middle" fill="#4a231a" font-family="serif" font-size="17">कुंभ जल</text>
+  <path d="M93 411h114" stroke="#b48a3f"/>
+  <text x="150" y="427" text-anchor="middle" fill="#725532" font-family="serif" font-size="9">पवित्र गोदावरी का जल</text>
+  <path d="M75 507c7-25 16-39 33-47 16-11 30-7 43-18 17 15 32 5 48 16 15 11 26 22 29 49-37 18-116 20-153 0Z" fill="#b4c8be" opacity=".62"/>
+  <path d="M82 505h137v27H82z" fill="url(#river)"/>
+  <g stroke="#79532c" stroke-width="1.2" stroke-linejoin="round"><path d="M86 505v-26h24v26m-29-26h34l-17-14-17 14Z" fill="#d4b876"/><path d="M113 505v-43h29v43m-34-43h39l-20-18-19 18Zm9 0v-19h12v19m-10-19v-16l4-6 4 6v16" fill="#b99b66"/><path d="M146 505v-30h25v30m-30-30h35l-17-15-18 15Z" fill="#e0b868"/><path d="M174 505v-52h30v52m-35-52h40l-20-21-20 21Zm10 0v-23h13v23m-11-23v-19l4-6 4 6v19" fill="#bd713c"/></g>
+  <g fill="#718c5c"><path d="M92 478c-2-18 1-30 6-41 9 10 12 23 7 41Zm-5-29c-8-8-10-16-8-25 10 5 15 13 15 24Zm20 4c7-12 15-17 25-18-3 11-10 18-23 22Z"/><path d="M205 479c-1-15 1-26 6-36 8 9 10 20 6 36Z"/></g>
+  <path d="M84 514c18-6 29 6 47 0s29 6 47 0 29 6 47 0m-141 9c18-6 29 6 47 0s29 6 47 0 29 6 47 0" fill="none" stroke="#f0dfb4" stroke-width="2"/>
+  <text x="150" y="550" text-anchor="middle" fill="#76551f" font-family="serif" font-size="10">नाशिक · गोदावरी</text>
+  <text x="150" y="572" text-anchor="middle" fill="#76551f" font-family="serif" font-size="13">सिंहस्थ कुंभ २०२७</text>
+  <path d="M112 581h76m-34 9c-9 5-9 11 0 17 9-6 9-12 0-17Zm-28 0c-9 5-9 11 0 17 9-6 9-12 0-17Zm56 0c-9 5-9 11 0 17 9-6 9-12 0-17Z" fill="none" stroke="#9d7533" stroke-width="1.4"/>
+  <text x="150" y="603" text-anchor="middle" fill="#634c30" font-family="serif" font-size="8">पर्वणी संग्रह</text>
+  <path d="M78 615h144m-72-9v31" stroke="#a27a3e" stroke-width=".8"/>
+  <text x="102" y="627" text-anchor="middle" fill="#634c30" font-family="serif" font-size="7">पेय योग्य</text><text x="150" y="627" text-anchor="middle" fill="#4a231a" font-family="serif" font-size="13">500 ml</text><text x="198" y="627" text-anchor="middle" fill="#634c30" font-family="serif" font-size="7">विशेष</text>
+  <path d="M65 405c10 17 10 38 0 55m5-27c8-3 12-9 12-16-8 0-13 5-14 13m145-25c-10 17-10 38 0 55m-5-27c-8-3-12-9-12-16 8 0 13 5 14 13M76 650c22-8 37-8 57 2 19-10 43-10 65-2m-122 9c22-8 37-8 57 2 19-10 43-10 65-2" fill="none" stroke="#b08a48" stroke-width="1.5"/>
+  <path d="M82 666c18-6 36 6 54 0s36 6 54 0" fill="none" stroke="#54919a" stroke-width="2"/><path d="M150 646c-7 6-7 11 0 17 7-6 7-11 0-17Zm-15 13c-10-9-11-15-8-20 9 4 14 10 14 19m18 1c10-9 11-15 8-20-9 4-14 10-14 19" fill="none" stroke="#b08a48" stroke-width="1.2"/>
+  <path d="M47 679h206" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+  <g><rect x="100" y="20" width="100" height="79" rx="14" fill="url(#gold)" stroke="#8e6529" stroke-width="3"/><path d="M106 29v57m9-63v65m9-65v65m9-65v65m9-65v65m9-65v65m9-65v65m9-65v65m9-62v57" stroke="#815b28" stroke-opacity=".46" stroke-width="2"/><path d="M132 20h36v82l-18 17-18-17Z" fill="#9b7430" stroke="#dfbd70" stroke-width="1.4"/><text x="150" y="53" text-anchor="middle" fill="#f5d98b" font-family="serif" font-size="6" letter-spacing="1">PADMAPUR</text></g>
+</svg>
+

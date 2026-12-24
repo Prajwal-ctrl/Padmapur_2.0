@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padmapur · Royal Heritage</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#110908;color:#fff1d9;scrollbar-width:thin;scrollbar-color:#987044 #1c100e}
+body{margin:0;height:820vh;font:13px system-ui,sans-serif}main{position:fixed;inset:0;display:grid;grid-template-rows:72px 1fr 102px;text-align:center;background:radial-gradient(ellipse at center,#321317 0%,#110907 76%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #edc78621}
+h1{font:normal 19px Georgia,serif;letter-spacing:.25em}em{color:#ebc487;font:italic 19px Georgia,serif}
+figure{margin:0;position:relative;min-height:0;display:grid;place-items:center}canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+footer{display:grid;grid-template-columns:1fr minmax(120px,2fr) 1fr;gap:3vw;align-items:center;padding:0 4vw;color:#ebc487}
+span,button{font:500 11px system-ui;letter-spacing:.16em;text-transform:uppercase}
+#chapter{text-align:left;color:#ffebce}button{border:1px solid #ebc48766;background:transparent;border-radius:2px;padding:12px;color:#ebc487;justify-self:end;cursor:pointer}
+button:hover,button:focus-visible{background:#efc889;color:#211310}
+input{width:100%;accent-color:#ecc388;cursor:pointer}small{color:#c8aa8d;letter-spacing:.085em}p{position:absolute;color:#eee}
+@media(max-width:650px){footer{grid-template-columns:1fr 1fr;padding:8px 5vw 16px;gap:9px}footer div{grid-column:1/-1;grid-row:2}main{grid-template-rows:62px 1fr 135px}h1{font-size:14px}em{font-size:16px}button{padding:10px;font-size:10px}}
+@media(max-height:495px){main{grid-template-rows:0 1fr 54px}header{display:none}small{display:none}footer{display:flex;justify-content:space-between;padding:0 14px}button,span{letter-spacing:.06em;font-size:9px}}
+</style>
+<main>
+<header><h1>PADMAPUR</h1><em>Royal Heritage</em></header>
+<figure><canvas width="1600" height="900" aria-label="A sunrise at the Godavari, a lotus blooming, and the faceted Royal Heritage bottle on a teak shelf."></canvas><p id="error" hidden>Extract the complete ZIP and keep the frames folder beside this page.</p></figure>
+<footer><span id="chapter">01 · Godavari</span><div><input type="range" aria-label="Film frame" min="1" max="432" value="1"><br><small>Scroll or drag to explore</small></div><button>Back to start ↑</button></footer></main>
+<script>
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d"),slider=document.querySelector("input"),title=document.querySelector("#chapter"),err=document.querySelector("#error");
+const names=["Godavari","Lotus","Crystal","Craft","Royal Heritage","Keepsake"];
+const cache=new Map(),pending=new Set(),failed=new Set();
+let target=1,drawn=0,dir=1,queued=false;
+const range=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+function paint(n){
+ if(!cache.has(n)||drawn===n)return;
+ ctx.drawImage(cache.get(n),0,0);drawn=n;
+ const ch=Math.floor((n-1)/72);
+ title.textContent="0"+(ch+1)+" · "+names[ch];
+ canvas.dataset.frame=String(n);
+}
+function fetchFrame(n){
+ const im=new Image();pending.add(n);im.decoding="async";
+ im.onload=()=>{pending.delete(n);cache.set(n,im);schedule()};
+ im.onerror=()=>{pending.delete(n);failed.add(n);schedule()};
+ im.src="frames/padmapur-"+String(n).padStart(4,"0")+".webp";
+}
+function draw(){
+ queued=false;
+ const list=[target];
+ for(let i=1;i<=9;i++){list.push(target+i*dir);if(i<=4)list.push(target-i*dir)}
+ for(const n of cache.keys())if(Math.abs(n-target)>12)cache.delete(n);
+ err.hidden=!failed.has(target);
+ let best=drawn===0?Infinity:Math.abs(drawn-target);
+ for(const n of list){
+   if(n<1||n>432)continue;
+   if(cache.has(n)){if(Math.abs(n-target)<best){paint(n);best=Math.abs(n-target)}}
+   else if(pending.size<5&&!pending.has(n)&&!failed.has(n))fetchFrame(n);
+ }
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+function update(){
+ const n=Math.max(1,Math.min(432,1+Math.round(431*scrollY/range())));
+ if(n!==target)dir=n>target?1:-1;
+ target=n;slider.value=String(n);schedule();
+}
+slider.addEventListener('input',()=>scrollTo(0,range()*(Number(slider.value)-1)/431));
+document.querySelector('button').onclick=()=>scrollTo(0,0);
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+</script></html>

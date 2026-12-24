@@ -445,7 +445,7 @@ html:has(.contents[open]) {
   pointer-events: none;
   font-size: clamp(17px,1.35vw,25px);
 }
-.paper-copy h2,.edition-title h2 {
+.paper-copy h2 {
   font: 400 min(6.65vw,12.1svh)/.98 Eczar,Georgia,serif;
   letter-spacing: -.04em;
 }
@@ -510,14 +510,6 @@ html:has(.contents[open]) {
 }
 
 /* The shared 16:9 coordinate space keeps the alternative bottles on the actual shelf. */
-.collection {
-  background: #eed7be;
-}
-.product {
-  position: absolute;
-  inset: 0;
-  touch-action: pan-y pinch-zoom;
-}
 .set {
   position: absolute;
   top: 0;
@@ -566,51 +558,11 @@ html:has(.contents[open]) {
   height: 5%;
   background: radial-gradient(ellipse,#421e0f8c,transparent 70%);
 }
-.edition-title,.selection,.closing {
+.closing {
   position: absolute;
   top: 24%;
   left: calc(var(--binding) + 3.7vw);
   width: 28%;
-}
-.edition-title h2 {
-  margin: .25em 0 .18em -.04em;
-  max-width: 4.9em;
-}
-.edition-title .eyebrow,.selection .eyebrow {
-  color: var(--red);
-}
-.description {
-  max-width: 25vw;
-  font-size: .9em;
-  line-height: 1.46;
-}
-.selection {
-  left: 72.1%;
-  width: auto;
-}
-.select {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin: 2svh 0 0;
-}
-.select button {
-  font-size: clamp(17px,1.54vw,30px);
-  min-height: max(44px,5.7svh);
-}
-.select button::before {
-  content: "";
-  display: inline-block;
-  width: .48em;
-  height: .48em;
-  transform: rotate(45deg);
-}
-.select button[aria-pressed=true] {
-  color: var(--red);
-  font-weight: 600;
-}
-.select button[aria-pressed=true]::before {
-  background: currentColor;
 }
 .collection-actions {
   background: linear-gradient(transparent,#fae8cee0 55%);
@@ -771,15 +723,6 @@ footer a {
   font-size: 14px;
 }
 @media (max-aspect-ratio:3/2) {
-  .description {
-    display: none;
-  }
-  .edition-title {
-    left: calc(var(--binding) + 2vw);
-  }
-  .selection {
-    left: 73.5%;
-  }
   .memory .set {
     left: 44%;
   }
@@ -877,58 +820,6 @@ footer a {
   }
   .compare>div {
     gap: 3vw;
-  }
-  .collection {
-    background: #f1deca;
-    min-height: 690px;
-  }
-  .product {
-    top: 20%;
-    height: 61%;
-  }
-  .product .set {
-    mask-image: linear-gradient(transparent,#000 9% 93%,transparent);
-  }
-  .edition-title {
-    top: calc(var(--bar) + 1.4svh);
-    left: var(--binding);
-    width: calc(100% - var(--binding));
-    text-align: center;
-  }
-  .edition-title h2 {
-    margin: .12em 0;
-    max-width: none;
-    font-size: min(8vw,6svh);
-  }
-  .edition-title .eyebrow {
-    font-size: 10px;
-  }
-  .selection {
-    left: calc(var(--binding) + 3vw);
-    right: 3vw;
-    top: 80%;
-    text-align: center;
-  }
-  .selection .eyebrow {
-    display: none;
-  }
-  .select {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
-    margin: 0;
-  }
-  .select button {
-    font-size: clamp(13px,3.25vw,20px);
-    line-height: 1.2;
-    gap: .55em;
-  }
-  .select button::before {
-    display: none;
-  }
-  .select button[aria-pressed=true] {
-    text-decoration: underline;
-    text-underline-offset: .4em;
   }
   .collection-actions {
     bottom: 0;
@@ -1074,16 +965,6 @@ footer a {
   .seam span {
     top: 30%;
   }
-  .selection {
-    top: 79.5%;
-  }
-  .edition-title h2 {
-    font-size: min(9vw,5.7svh);
-  }
-  .product {
-    top: 21%;
-    height: 58.5%;
-  }
   .memory .set {
     height: min(61%,111vw);
     left: max(5%,calc(100% - 54svh));
@@ -1098,9 +979,6 @@ footer a {
 }
 @media(max-width:390px) {
   nav { gap: 10px; }
-  .select button {
-    font-size: 12px;
-  }
   .closing>div {
     font-size: 13px;
     gap: 5vw;
@@ -1186,21 +1064,6 @@ footer a {
     font-size: 13px;
     gap: 2vw;
   }
-  .selection .eyebrow {
-    font-size: 10px;
-  }
-  .description {
-    display: none;
-  }
-  .selection {
-    top: 20%;
-  }
-  .selection .select {
-    margin-top: 4px;
-  }
-  .select button {
-    font-size: 15px;
-  }
   header nav {
     gap: 20px;
   }
@@ -1215,9 +1078,6 @@ footer a {
   .binding span {
     font-size: 9px;
     letter-spacing: .12em;
-  }
-  .select button {
-    min-height: 36px;
   }
 }
 @media (min-width:761px) and (max-aspect-ratio:6/5) {
@@ -1234,9 +1094,6 @@ footer a {
   .closing h2 {
     margin: .3em 0;
     font-size: 22px;
-  }
-  .selection {
-    top: 80%;
   }
   .collection-actions {
     padding: 0 3vw .75svh;

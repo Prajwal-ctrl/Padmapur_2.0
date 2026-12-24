@@ -1,0 +1,91 @@
+{
+  "width": 1600,
+  "height": 900,
+  "fps": 24,
+  "durationSeconds": 35,
+  "frameCount": 840,
+  "firstFrame": 1,
+  "lastFrame": 840,
+  "filenamePattern": "frames/padmapur-%04d.webp",
+  "posterFrame": 824,
+  "chapters": [
+    {
+      "name": "Trimbakeshwar",
+      "startSeconds": 0.0,
+      "firstFrame": 1,
+      "lastFrame": 96
+    },
+    {
+      "name": "Godavari",
+      "startSeconds": 4.0,
+      "firstFrame": 97,
+      "lastFrame": 160
+    },
+    {
+      "name": "Diya",
+      "startSeconds": 6.6667,
+      "firstFrame": 161,
+      "lastFrame": 216
+    },
+    {
+      "name": "Kumbh Mela",
+      "startSeconds": 9.0,
+      "firstFrame": 217,
+      "lastFrame": 288
+    },
+    {
+      "name": "Prayer",
+      "startSeconds": 12.0,
+      "firstFrame": 289,
+      "lastFrame": 337
+    },
+    {
+      "name": "Offering",
+      "startSeconds": 14.0417,
+      "firstFrame": 338,
+      "lastFrame": 384
+    },
+    {
+      "name": "Lotus",
+      "startSeconds": 16.0,
+      "firstFrame": 385,
+      "lastFrame": 456
+    },
+    {
+      "name": "Crystal",
+      "startSeconds": 19.0,
+      "firstFrame": 457,
+      "lastFrame": 528
+    },
+    {
+      "name": "Craft",
+      "startSeconds": 22.0,
+      "firstFrame": 529,
+      "lastFrame": 600
+    },
+    {
+      "name": "Royal Heritage",
+      "startSeconds": 25.0,
+      "firstFrame": 601,
+      "lastFrame": 666
+    },
+    {
+      "name": "Gift",
+      "startSeconds": 27.75,
+      "firstFrame": 667,
+      "lastFrame": 698
+    },
+    {
+      "name": "Keepsake",
+      "startSeconds": 29.0833,
+      "firstFrame": 699,
+      "lastFrame": 744
+    },
+    {
+      "name": "Collection",
+      "startSeconds": 31.0,
+      "firstFrame": 745,
+      "lastFrame": 840
+    }
+  ]
+}

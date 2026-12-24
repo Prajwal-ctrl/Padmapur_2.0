@@ -235,16 +235,32 @@ export default function Page() {
                 <ProductPlate edition={active}/>
               </div>
               <Binding/>
-              <div className="edition-title">
+              <div className="edition-title" aria-live="polite" aria-atomic="true">
                 <p className="eyebrow">The Nashik collection</p>
-                <h2 aria-live="polite">{active.name}</h2>
+                <h2>{active.name}</h2>
                 <p className="description">{active.copy}</p>
+                <p className="margin-note" key={active.id}>
+                  <span lang="mr">{active.note}</span>
+                  <span>{active.translation}</span>
+                </p>
+              </div>
+              <div className="annotation" key={active.id}>
+                <svg viewBox="0 0 180 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path pathLength="1" vectorEffect="non-scaling-stroke"
+                    d="M1 99 C60 95 66 83 85 51 S125 2 179 3" />
+                </svg>
+                <span>{active.detail}</span>
               </div>
               <div className="selection">
-                <p className="eyebrow">Choose an edition</p>
                 <div className="select" role="group" aria-label="Bottle edition">
                   {editions.map((e,i)=><button key={e.id} aria-pressed={index===i}
-                    onClick={()=>choose(i)}>{e.name}</button>)}
+                    onClick={()=>choose(i)}>
+                    <span className="miniature" aria-hidden="true">
+                      <img src={asset(e.img)} alt="" loading="lazy" draggable="false"
+                        style={{clipPath:"url(#cut"+e.id+")"}} />
+                    </span>
+                    <span>{e.name}</span>
+                  </button>)}
                 </div>
               </div>
               <button className="prev" aria-label="Previous edition" onClick={()=>choose((index+2)%3)}><ChevronLeft/></button>

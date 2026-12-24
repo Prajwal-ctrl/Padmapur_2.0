@@ -1,0 +1,3 @@
+app/components/Inspect.module.css
+app/components/viewerStudio.ts
+tests/viewer.py
